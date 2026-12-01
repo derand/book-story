@@ -10,6 +10,7 @@ package ua.acclorite.book_story.domain.use_case.book
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.core.log.messageForLog
+import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.reader.BookImage
 import ua.acclorite.book_story.domain.repository.BookRepository
 import javax.inject.Inject
@@ -31,7 +32,7 @@ class LoadBookImagesUseCase @Inject constructor(
         parsed: Map<String, ByteArray> = emptyMap(),
         onImage: (src: String, image: BookImage.Ready) -> Unit
     ) {
-        if (bookId == -1 || srcs.isEmpty()) return
+        if (bookId == Book.NO_ID || srcs.isEmpty()) return
         logI(TAG, "Loading [${srcs.size}] image(s) of [$bookId].")
 
         bookRepository.loadBookImages(bookId, srcs, parsed, onImage).fold(

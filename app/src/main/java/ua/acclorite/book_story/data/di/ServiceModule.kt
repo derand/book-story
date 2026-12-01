@@ -12,10 +12,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ua.acclorite.book_story.data.cache.ParseCache
 import ua.acclorite.book_story.data.debug.DatabaseCopierImpl
+import ua.acclorite.book_story.data.service.AppLanguageImpl
 import ua.acclorite.book_story.data.service.CoverImageHandlerImpl
 import ua.acclorite.book_story.data.service.FileProvider
 import ua.acclorite.book_story.data.service.FileProviderImpl
 import ua.acclorite.book_story.data.settings.SettingsManager
+import ua.acclorite.book_story.domain.service.AppLanguage
 import ua.acclorite.book_story.domain.service.CoverImageHandler
 import ua.acclorite.book_story.domain.service.DatabaseCopier
 import ua.acclorite.book_story.domain.service.ParseCacheStorage
@@ -46,4 +48,7 @@ abstract class ServiceModule {
 
     @Binds
     abstract fun bindStatisticsSettings(settings: SettingsManager): StatisticsSettings
+
+    @Binds
+    abstract fun bindAppLanguage(appLanguageImpl: AppLanguageImpl): AppLanguage
 }

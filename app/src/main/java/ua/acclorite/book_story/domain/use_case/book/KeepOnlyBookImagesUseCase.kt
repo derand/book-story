@@ -9,6 +9,7 @@ package ua.acclorite.book_story.domain.use_case.book
 
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.messageForLog
+import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.repository.BookRepository
 import javax.inject.Inject
 
@@ -25,7 +26,7 @@ class KeepOnlyBookImagesUseCase @Inject constructor(
 ) {
 
     suspend operator fun invoke(bookId: Int) {
-        if (bookId == -1) return
+        if (bookId == Book.NO_ID) return
         bookRepository.keepOnlyBookImages(bookId).onFailure {
             logE(TAG, "Could not drop images of books other than [$bookId]: ${it.messageForLog()}")
         }
