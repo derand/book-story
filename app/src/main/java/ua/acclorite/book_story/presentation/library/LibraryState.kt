@@ -7,10 +7,10 @@
 package ua.acclorite.book_story.presentation.library
 
 import androidx.compose.runtime.Immutable
-import ua.acclorite.book_story.domain.model.library.Book
-import ua.acclorite.book_story.domain.use_case.backup.RestoreNotice
 import ua.acclorite.book_story.core.BottomSheet
 import ua.acclorite.book_story.core.Dialog
+import ua.acclorite.book_story.domain.model.backup.RestoreNotice
+import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.presentation.library.model.SelectableBook
 
 @Immutable

@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ua.acclorite.book_story.R
-import ua.acclorite.book_story.data.backup.RestoreException
+import ua.acclorite.book_story.domain.model.backup.RestoreException
 import ua.acclorite.book_story.presentation.settings.BackupSettingsEvent
 import ua.acclorite.book_story.presentation.settings.BackupSettingsModel
 import ua.acclorite.book_story.ui.common.components.dialog.Dialog

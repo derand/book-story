@@ -7,26 +7,15 @@
 
 package ua.acclorite.book_story.domain.use_case.backup
 
-import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ua.acclorite.book_story.data.backup.BackupManifest
-import ua.acclorite.book_story.data.backup.RestoreOutcomeNote
+import ua.acclorite.book_story.domain.model.backup.RestoreNotice
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import ua.acclorite.book_story.domain.use_case.file_system.GetBookSourcesUseCase
 import javax.inject.Inject
 
-/** What the Library tells the user on the first start after a restore. */
-@Immutable
-data class RestoreNotice(
-    val failed: Boolean,
-    val books: Int,
-    val sessions: Int,
-    /** The backup's folders that are not granted now, in the backup's order. */
-    val missingSources: List<BackupManifest.Source>
-)
-
 class GetRestoreNoticeUseCase @Inject constructor(
-    private val restoreOutcomeNote: RestoreOutcomeNote,
+    private val backupRepository: BackupRepository,
     private val getBookSourcesUseCase: GetBookSourcesUseCase
 ) {
 
@@ -40,7 +29,7 @@ class GetRestoreNoticeUseCase @Inject constructor(
      * that says too little, never one that asks for too much.
      */
     suspend operator fun invoke(): RestoreNotice? = withContext(Dispatchers.IO) {
-        val outcome = restoreOutcomeNote.read() ?: return@withContext null
+        val outcome = backupRepository.readRestoreOutcome() ?: return@withContext null
 
         val granted = getBookSourcesUseCase().map { it.authority to it.name }.toSet()
         RestoreNotice(

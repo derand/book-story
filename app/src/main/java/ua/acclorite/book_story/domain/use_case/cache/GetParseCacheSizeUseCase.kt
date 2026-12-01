@@ -9,11 +9,11 @@ package ua.acclorite.book_story.domain.use_case.cache
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ua.acclorite.book_story.data.cache.ParseCache
+import ua.acclorite.book_story.domain.service.ParseCacheStorage
 import javax.inject.Inject
 
 class GetParseCacheSizeUseCase @Inject constructor(
-    private val parseCache: ParseCache
+    private val parseCache: ParseCacheStorage
 ) {
 
     /** Walks the whole cache directory, so it runs on IO. */

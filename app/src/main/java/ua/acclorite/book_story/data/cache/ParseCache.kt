@@ -11,6 +11,7 @@ import android.app.Application
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.domain.model.reader.ParsedText
+import ua.acclorite.book_story.domain.service.ParseCacheStorage
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.DataInputStream
@@ -40,7 +41,7 @@ private const val TAG = "ParseCache"
  * either from a cached blob ([imageBlobFiles]) or from the source book file.
  */
 @Singleton
-class ParseCache @Inject constructor(application: Application) {
+class ParseCache @Inject constructor(application: Application) : ParseCacheStorage {
 
     private val dir = File(application.cacheDir, DIR_NAME)
 
@@ -194,7 +195,7 @@ class ParseCache @Inject constructor(application: Application) {
         enforceCap(maxBytes, keep = entryDir(key, size, lastModified))
 
     /** Total size in bytes of every cached book (text + image blobs). */
-    fun totalSizeBytes(): Long =
+    override fun totalSizeBytes(): Long =
         entryDirs().sumOf { dirSize(it) }
 
     /** Size in bytes of the cached book for this source, or 0 if there is none. */
@@ -207,7 +208,7 @@ class ParseCache @Inject constructor(application: Application) {
     }
 
     /** Deletes every cached book. */
-    fun clear() {
+    override fun clear() {
         dir.listFiles()?.forEach { it.deleteRecursively() }
     }
 

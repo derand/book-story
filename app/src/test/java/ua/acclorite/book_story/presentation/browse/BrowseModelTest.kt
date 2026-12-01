@@ -24,15 +24,14 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import ua.acclorite.book_story.core.CoverImage
 import ua.acclorite.book_story.data.local.data_store.DataStore
-import ua.acclorite.book_story.data.model.file.CachedFile
 import ua.acclorite.book_story.data.settings.SettingsManager
 import ua.acclorite.book_story.domain.model.file.BookSource
+import ua.acclorite.book_story.domain.model.file.DocumentIdentity
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
 import ua.acclorite.book_story.domain.repository.FileSystemRepository
 import ua.acclorite.book_story.domain.service.CoverImageHandler
-import ua.acclorite.book_story.domain.service.FileProvider
 import ua.acclorite.book_story.domain.use_case.book.AddBookUseCase
 import ua.acclorite.book_story.domain.use_case.book.FakeBookRepository
 import ua.acclorite.book_story.domain.use_case.book.StoreBookCopyUseCase
@@ -223,7 +222,7 @@ class BrowseModelTest {
             storeBookCopyUseCase = StoreBookCopyUseCase(books),
             getFilesUseCase = GetFilesUseCase(files),
             getBookFromFileUseCase = GetBookFromFileUseCase(files),
-            getBookSourcesUseCase = GetBookSourcesUseCase(NoFolders),
+            getBookSourcesUseCase = GetBookSourcesUseCase(files),
             observeLibraryFilesUseCase = ObserveLibraryFilesUseCase(books),
             settings = settings
         )
@@ -253,12 +252,10 @@ class BrowseModelTest {
             error("not asked")
 
         override suspend fun getFileFromUri(uri: String): Result<File> = error("not asked")
-    }
-
-    private object NoFolders : FileProvider {
-        override suspend fun getFileFromBook(book: Book): Result<CachedFile> = error("not asked")
-        override suspend fun getStorageFiles(): Result<List<CachedFile>> = error("not asked")
-        override suspend fun getStorageSources(): Result<List<BookSource>> = Result.success(emptyList())
+        override suspend fun findBookDocument(book: Book): Result<DocumentIdentity> =
+            error("not asked")
+        override suspend fun getStorageSources(): Result<List<BookSource>> =
+            Result.success(emptyList())
     }
 
     private object NoCovers : CoverImageHandler {

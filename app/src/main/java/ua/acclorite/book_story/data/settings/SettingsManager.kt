@@ -50,6 +50,7 @@ import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
 import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
 import ua.acclorite.book_story.domain.model.settings.Theme
 import ua.acclorite.book_story.domain.model.settings.ThemeContrast
+import ua.acclorite.book_story.domain.service.StatisticsSettings
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
@@ -64,7 +65,7 @@ const val DEFAULT_FONT_ID = "default"
 @Singleton
 class SettingsManager @Inject constructor(
     private val dataStore: DataStore
-) {
+) : StatisticsSettings {
     // A failed read or write is logged, not thrown: thrown from here it would
     // crash the app, and a stored value that fails would fail on every start.
     private val scope = CoroutineScope(
@@ -153,6 +154,7 @@ class SettingsManager @Inject constructor(
     val collectStatistics = setting<Boolean, Boolean>(
         key = booleanPreferencesKey("collect_statistics"), default = true
     )
+    override val isCollectingStatistics: Boolean get() = collectStatistics.lastValue
 
     /* ------ Reader ----------------------------- */
     /** The reader font's id; `ui` turns it into a font, an unknown id into the default one. */

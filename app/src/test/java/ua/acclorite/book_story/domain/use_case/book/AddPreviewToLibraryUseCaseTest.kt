@@ -7,7 +7,6 @@
 
 package ua.acclorite.book_story.domain.use_case.book
 
-import android.net.Uri
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -15,11 +14,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
+import ua.acclorite.book_story.core.CoverImage
 import ua.acclorite.book_story.domain.model.file.BookSource
-import ua.acclorite.book_story.data.model.file.CachedFile
+import ua.acclorite.book_story.domain.model.file.DocumentIdentity
+import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
-import ua.acclorite.book_story.domain.service.FileProvider
+import ua.acclorite.book_story.domain.repository.FileSystemRepository
 
 /**
  * Keeping a previewed book. The point of the use case is that a book is never
@@ -37,28 +37,25 @@ class AddPreviewToLibraryUseCaseTest {
         previewUri = "content://provider/document/7"
     )
 
-    private class FakeFileProvider(private val reachable: Boolean) : FileProvider {
-        override suspend fun getFileFromBook(book: Book): Result<CachedFile> =
+    private class FakeFiles(private val reachable: Boolean) : FileSystemRepository {
+        override suspend fun findBookDocument(book: Book): Result<DocumentIdentity> =
             if (reachable) {
-                Result.success(
-                    CachedFile(
-                        context = RuntimeEnvironment.getApplication(),
-                        uri = Uri.parse("content://test/book")
-                    )
-                )
+                Result.success(DocumentIdentity(authority = "test", documentId = "book"))
             } else {
                 Result.failure(NoSuchElementException("No grant reaches it."))
             }
 
-        override suspend fun getStorageFiles(): Result<List<CachedFile>> = Result.success(emptyList())
-
         override suspend fun getStorageSources(): Result<List<BookSource>> = Result.success(emptyList())
+        override suspend fun listBookFiles(): Result<List<File>> = error("not asked")
+        override suspend fun getBookFromFile(file: File): Result<Pair<Book, CoverImage?>> =
+            error("not asked")
+        override suspend fun getFileFromUri(uri: String): Result<File> = error("not asked")
     }
 
     @Test
     fun `a reachable book is added`() = runBlocking {
         val repository = FakeBookRepository(previews = listOf(preview))
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = true))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = true))
 
         val result = useCase(preview)
 
@@ -74,7 +71,7 @@ class AddPreviewToLibraryUseCaseTest {
     @Test
     fun `an unreachable book asks for its folder and is not added`() = runBlocking {
         val repository = FakeBookRepository(previews = listOf(preview))
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = false))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = false))
 
         val result = useCase(preview)
 
@@ -92,7 +89,7 @@ class AddPreviewToLibraryUseCaseTest {
             previews = listOf(preview.copy(filePath = "")),
             storedPath = "/data/books/7/Solaris.fb2"
         )
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = true))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = true))
 
         val result = useCase(preview.copy(filePath = ""))
 
@@ -109,7 +106,7 @@ class AddPreviewToLibraryUseCaseTest {
     @Test
     fun `a book whose file cannot be stored is not added`() = runBlocking {
         val repository = FakeBookRepository(previews = listOf(preview.copy(filePath = "")), storedPath = null)
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = true))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = true))
 
         val result = useCase(preview.copy(filePath = ""))
 
@@ -120,7 +117,7 @@ class AddPreviewToLibraryUseCaseTest {
     @Test
     fun `a file at the storage root still names a folder`() = runBlocking {
         val repository = FakeBookRepository(previews = listOf(preview.copy(filePath = "/Solaris.fb2")))
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = false))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = false))
 
         val result = useCase(preview)
 
@@ -137,7 +134,7 @@ class AddPreviewToLibraryUseCaseTest {
             previews = listOf(stale),
             storedPath = "/data/books/7/Solaris.fb2"
         )
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = true))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = true))
 
         useCase(stale)
         val second = useCase(stale)
@@ -155,7 +152,7 @@ class AddPreviewToLibraryUseCaseTest {
     @Test
     fun `a preview that is gone is not added`() = runBlocking {
         val repository = FakeBookRepository(storedPath = "/data/books/7/Solaris.fb2")
-        val useCase = AddPreviewToLibraryUseCase(repository, FakeFileProvider(reachable = true))
+        val useCase = AddPreviewToLibraryUseCase(repository, FakeFiles(reachable = true))
 
         val result = useCase(preview.copy(filePath = ""))
 

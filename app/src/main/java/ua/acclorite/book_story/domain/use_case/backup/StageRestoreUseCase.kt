@@ -14,15 +14,15 @@ import kotlinx.coroutines.withContext
 import ua.acclorite.book_story.core.helpers.runCatchingCancellable
 import ua.acclorite.book_story.core.log.logW
 import ua.acclorite.book_story.core.log.messageForLog
-import ua.acclorite.book_story.data.backup.BackupManifest
-import ua.acclorite.book_story.data.backup.RestoreStaging
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import javax.inject.Inject
 
 private const val TAG = "StageRestore"
 
 class StageRestoreUseCase @Inject constructor(
     private val application: Application,
-    private val restoreStaging: RestoreStaging
+    private val backupRepository: BackupRepository
 ) {
 
     /**
@@ -37,7 +37,7 @@ class StageRestoreUseCase @Inject constructor(
         runCatchingCancellable {
             val input = application.contentResolver.openInputStream(uri)
                 ?: throw IllegalStateException("The chosen file could not be opened.")
-            input.use { restoreStaging.stage(it) }
+            input.use { backupRepository.stage(it) }
         }.onFailure {
             logW(TAG, "Could not stage the backup: ${it.messageForLog()}")
         }

@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import ua.acclorite.book_story.data.backup.RestoreException
+import ua.acclorite.book_story.domain.model.backup.RestoreException
 import ua.acclorite.book_story.domain.use_case.backup.ConfirmRestoreUseCase
 import ua.acclorite.book_story.domain.use_case.backup.DiscardRestoreUseCase
 import ua.acclorite.book_story.domain.use_case.backup.ExportBackupUseCase

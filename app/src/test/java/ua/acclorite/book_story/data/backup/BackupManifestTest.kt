@@ -10,6 +10,7 @@ package ua.acclorite.book_story.data.backup
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
 
 /**
  * The manifest is what a restore trusts before it replaces anything, so what
@@ -45,7 +46,7 @@ class BackupManifestTest {
 
     @Test
     fun `reads back what was written`() {
-        assertEquals(manifest, BackupManifest.fromJson(manifest.toJson()))
+        assertEquals(manifest, backupManifestFromJson(manifest.toJson()))
     }
 
     @Test
@@ -53,7 +54,7 @@ class BackupManifestTest {
         val json = manifest.toJson().replace(Regex("\"schema\"\\s*:\\s*24,?"), "")
 
         assertThrows(IllegalArgumentException::class.java) {
-            BackupManifest.fromJson(json)
+            backupManifestFromJson(json)
         }
     }
 
@@ -61,13 +62,13 @@ class BackupManifestTest {
     fun `a manifest without sources reads as none`() {
         val json = manifest.toJson().replace(Regex(",\\s*\"sources\"\\s*:\\s*\\[[^\\]]*\\]"), "")
 
-        assertEquals(emptyList<BackupManifest.Source>(), BackupManifest.fromJson(json).sources)
+        assertEquals(emptyList<BackupManifest.Source>(), backupManifestFromJson(json).sources)
     }
 
     @Test
     fun `text that is not a manifest is refused`() {
         assertThrows(Exception::class.java) {
-            BackupManifest.fromJson("PK\u0003\u0004 not json")
+            backupManifestFromJson("PK\u0003\u0004 not json")
         }
     }
 }

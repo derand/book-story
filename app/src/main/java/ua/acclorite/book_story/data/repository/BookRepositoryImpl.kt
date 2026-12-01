@@ -28,14 +28,15 @@ import ua.acclorite.book_story.data.cache.ParseCache
 import ua.acclorite.book_story.data.cache.ReaderImageFiles
 import ua.acclorite.book_story.data.converter.CategoryConverter
 import ua.acclorite.book_story.data.local.room.BookDatabase
-import ua.acclorite.book_story.data.model.file.CachedFile
-import ua.acclorite.book_story.data.settings.SettingsManager
-import ua.acclorite.book_story.data.storage.OwnedBookFiles
 import ua.acclorite.book_story.data.mapper.book.BookMapper
 import ua.acclorite.book_story.data.mapper.file.FileMapper
+import ua.acclorite.book_story.data.model.file.CachedFile
 import ua.acclorite.book_story.data.parser.cover.CoverParser
 import ua.acclorite.book_story.data.parser.image.BookImageLoader
 import ua.acclorite.book_story.data.parser.text.TextParser
+import ua.acclorite.book_story.data.service.FileProvider
+import ua.acclorite.book_story.data.settings.SettingsManager
+import ua.acclorite.book_story.data.storage.OwnedBookFiles
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.library.findForFile
@@ -43,10 +44,9 @@ import ua.acclorite.book_story.domain.model.reader.BookImage
 import ua.acclorite.book_story.domain.model.reader.ParsedText
 import ua.acclorite.book_story.domain.model.reader.ReaderText
 import ua.acclorite.book_story.domain.repository.BookRepository
-import ua.acclorite.book_story.domain.service.FileProvider
-import kotlin.coroutines.coroutineContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.coroutineContext
 
 private const val TAG = "BookRepository"
 

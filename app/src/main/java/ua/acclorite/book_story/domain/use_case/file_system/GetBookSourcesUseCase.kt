@@ -10,7 +10,7 @@ package ua.acclorite.book_story.domain.use_case.file_system
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.domain.model.file.BookSource
-import ua.acclorite.book_story.domain.service.FileProvider
+import ua.acclorite.book_story.domain.repository.FileSystemRepository
 import javax.inject.Inject
 
 private const val TAG = "GetBookSources"
@@ -24,11 +24,11 @@ private const val TAG = "GetBookSources"
  * changes rather than on every recomposition.
  */
 class GetBookSourcesUseCase @Inject constructor(
-    private val fileProvider: FileProvider
+    private val fileSystemRepository: FileSystemRepository
 ) {
 
     suspend operator fun invoke(): List<BookSource> =
-        fileProvider.getStorageSources().fold(
+        fileSystemRepository.getStorageSources().fold(
             onSuccess = { it },
             onFailure = {
                 logE(TAG, "Could not read the granted sources: ${it.messageForLog()}")

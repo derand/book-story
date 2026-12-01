@@ -12,7 +12,7 @@ import ua.acclorite.book_story.core.log.logW
 import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.repository.BookRepository
-import ua.acclorite.book_story.domain.service.FileProvider
+import ua.acclorite.book_story.domain.repository.FileSystemRepository
 import javax.inject.Inject
 
 private const val TAG = "AddPreviewToLibrary"
@@ -27,7 +27,7 @@ private const val TAG = "AddPreviewToLibrary"
  */
 class AddPreviewToLibraryUseCase @Inject constructor(
     private val bookRepository: BookRepository,
-    private val fileProvider: FileProvider
+    private val fileSystemRepository: FileSystemRepository
 ) {
 
     sealed interface Result {
@@ -78,7 +78,9 @@ class AddPreviewToLibraryUseCase @Inject constructor(
         // Asked without the preview's own URI, which would answer yes and mean
         // nothing — that URI is good only while the task that received it lives,
         // and this is the decision to keep the book past it.
-        val reachable = fileProvider.getFileFromBook(book.copy(previewUri = null)).getOrNull()
+        val reachable = fileSystemRepository
+            .findBookDocument(book.copy(previewUri = null))
+            .getOrNull()
         if (reachable == null) {
             val folder = book.filePath.substringBeforeLast('/', missingDelimiterValue = "")
             logI(TAG, "[${book.id}] is not reachable yet; asking for the folder above it.")
@@ -96,7 +98,7 @@ class AddPreviewToLibraryUseCase @Inject constructor(
         val promoted = book.copy(
             inLibrary = true,
             previewUri = null,
-            documentAuthority = reachable.documentAuthority,
+            documentAuthority = reachable.authority,
             documentId = reachable.documentId
         )
         bookRepository.updateLocation(promoted).onFailure {

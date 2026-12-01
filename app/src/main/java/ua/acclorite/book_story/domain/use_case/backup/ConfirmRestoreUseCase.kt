@@ -12,7 +12,7 @@ import android.content.Intent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ua.acclorite.book_story.core.log.logI
-import ua.acclorite.book_story.data.backup.RestoreStaging
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import javax.inject.Inject
 import kotlin.system.exitProcess
 
@@ -20,7 +20,7 @@ private const val TAG = "ConfirmRestore"
 
 class ConfirmRestoreUseCase @Inject constructor(
     private val application: Application,
-    private val restoreStaging: RestoreStaging
+    private val backupRepository: BackupRepository
 ) {
 
     /**
@@ -33,7 +33,7 @@ class ConfirmRestoreUseCase @Inject constructor(
      * before anything opens them.
      */
     suspend operator fun invoke(): Nothing {
-        withContext(Dispatchers.IO) { restoreStaging.markPending() }
+        withContext(Dispatchers.IO) { backupRepository.markStagedPending() }
         logI(TAG, "Restore confirmed, restarting.")
 
         val launch = application.packageManager.getLaunchIntentForPackage(application.packageName)
