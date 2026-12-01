@@ -40,12 +40,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.parcelize.Parcelize
 import ua.acclorite.book_story.core.helpers.calculateProgress
 import ua.acclorite.book_story.core.log.BookOpenTrace
-import ua.acclorite.book_story.presentation.navigator.Screen
-import ua.acclorite.book_story.presentation.reader.model.ReaderProgressCount
-import ua.acclorite.book_story.presentation.settings.ColorPresetsModel
 import ua.acclorite.book_story.domain.model.reader.activeColorPreset
+import ua.acclorite.book_story.domain.model.settings.ReaderProgressCount
+import ua.acclorite.book_story.presentation.navigator.Screen
+import ua.acclorite.book_story.presentation.settings.ColorPresetsModel
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.helpers.ProvideBookImages
+import ua.acclorite.book_story.ui.common.helpers.isDark
 import ua.acclorite.book_story.ui.common.helpers.setBrightness
 import ua.acclorite.book_story.ui.reader.ReaderContent
 import ua.acclorite.book_story.ui.reader.ReaderEffects

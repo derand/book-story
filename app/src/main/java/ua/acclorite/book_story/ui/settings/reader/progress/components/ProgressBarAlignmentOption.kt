@@ -9,11 +9,11 @@ package ua.acclorite.book_story.ui.settings.reader.progress.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ua.acclorite.book_story.R
+import ua.acclorite.book_story.domain.model.settings.HorizontalAlignment
 import ua.acclorite.book_story.ui.common.components.settings.SegmentedButtonWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.model.ListItem
 import ua.acclorite.book_story.ui.theme.ExpandingTransition
-import ua.acclorite.book_story.ui.theme.model.HorizontalAlignment
 
 @Composable
 fun ProgressBarAlignmentOption() {

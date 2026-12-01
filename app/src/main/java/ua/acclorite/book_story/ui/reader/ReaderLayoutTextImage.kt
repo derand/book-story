@@ -27,8 +27,9 @@ import ua.acclorite.book_story.domain.model.reader.ReaderText
 import ua.acclorite.book_story.domain.model.reader.SearchMatch
 import ua.acclorite.book_story.presentation.reader.ReaderEvent
 import ua.acclorite.book_story.ui.common.helpers.LocalBookImages
-import ua.acclorite.book_story.ui.reader.model.ReaderTextLook
+import ua.acclorite.book_story.ui.common.helpers.alignment
 import ua.acclorite.book_story.ui.common.helpers.noRippleClickable
+import ua.acclorite.book_story.ui.reader.model.ReaderTextLook
 
 @Composable
 fun ReaderLayoutTextImage(

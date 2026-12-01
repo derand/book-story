@@ -11,8 +11,8 @@ import org.junit.Test
 import ua.acclorite.book_story.core.ui.UIText
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.library.Category
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 import ua.acclorite.book_story.presentation.library.model.LibraryPage
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
 import ua.acclorite.book_story.presentation.library.model.SelectableBook
 import ua.acclorite.book_story.presentation.library.model.libraryPages
 import ua.acclorite.book_story.presentation.library.model.pageAt

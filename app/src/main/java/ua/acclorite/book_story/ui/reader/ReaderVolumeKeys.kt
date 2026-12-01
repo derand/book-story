@@ -9,7 +9,7 @@ package ua.acclorite.book_story.ui.reader
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import ua.acclorite.book_story.presentation.reader.model.ReaderVolumePaging
+import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
 import ua.acclorite.book_story.ui.main.VolumeKeyPaging
 
 /**

@@ -11,8 +11,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import ua.acclorite.book_story.ui.theme.model.Theme
-import ua.acclorite.book_story.ui.theme.model.ThemeContrast
+import ua.acclorite.book_story.domain.model.settings.Theme
+import ua.acclorite.book_story.domain.model.settings.ThemeContrast
 
 @Composable
 private fun animateColor(targetColor: Color): Color {

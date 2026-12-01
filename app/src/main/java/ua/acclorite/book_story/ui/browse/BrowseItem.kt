@@ -8,7 +8,7 @@ package ua.acclorite.book_story.ui.browse
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
 import ua.acclorite.book_story.presentation.browse.model.SelectableFile
 
 @Composable

@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import ua.acclorite.book_story.presentation.reader.model.ReaderColorEffects
-import ua.acclorite.book_story.presentation.reader.model.ReaderTextAlignment
+import ua.acclorite.book_story.domain.model.settings.ReaderColorEffects
+import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
 
 /**
  * The arithmetic behind the reader's look, moved out of the screen unchanged —

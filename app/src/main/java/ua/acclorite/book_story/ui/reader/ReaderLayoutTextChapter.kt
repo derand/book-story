@@ -23,6 +23,7 @@ import ua.acclorite.book_story.domain.model.reader.ReaderText.Chapter
 import ua.acclorite.book_story.domain.model.reader.SearchMatch
 import ua.acclorite.book_story.presentation.reader.ReaderEvent
 import ua.acclorite.book_story.ui.common.components.common.StyledText
+import ua.acclorite.book_story.ui.common.helpers.textAlignment
 import ua.acclorite.book_story.ui.reader.model.ReaderTextLook
 
 @Composable

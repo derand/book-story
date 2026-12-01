@@ -9,7 +9,7 @@ package ua.acclorite.book_story.ui.settings.browse.display.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ua.acclorite.book_story.R
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
 import ua.acclorite.book_story.ui.common.components.settings.SegmentedButtonWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.model.ListItem

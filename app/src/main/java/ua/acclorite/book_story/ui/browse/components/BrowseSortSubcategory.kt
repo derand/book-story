@@ -14,7 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import ua.acclorite.book_story.R
-import ua.acclorite.book_story.presentation.browse.model.BrowseSortOrder
+import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
 import ua.acclorite.book_story.ui.settings.components.SettingsSubcategory
 
 fun LazyListScope.BrowseSortSubcategory(

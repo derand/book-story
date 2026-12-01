@@ -10,7 +10,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
 import ua.acclorite.book_story.presentation.browse.model.GroupedFiles
 import ua.acclorite.book_story.presentation.browse.model.SelectableFile
 import java.io.File

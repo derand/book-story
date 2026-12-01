@@ -11,7 +11,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import ua.acclorite.book_story.ui.theme.model.PureDark
+import ua.acclorite.book_story.domain.model.settings.PureDark
 
 class SettingTest {
 

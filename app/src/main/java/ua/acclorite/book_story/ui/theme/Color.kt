@@ -8,6 +8,8 @@ package ua.acclorite.book_story.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
+import ua.acclorite.book_story.domain.model.settings.Theme
+import ua.acclorite.book_story.domain.model.settings.ThemeContrast
 import ua.acclorite.book_story.ui.theme.color.aquaTheme
 import ua.acclorite.book_story.ui.theme.color.blackTheme
 import ua.acclorite.book_story.ui.theme.color.blueTheme
@@ -26,8 +28,6 @@ import ua.acclorite.book_story.ui.theme.color.redGrayTheme
 import ua.acclorite.book_story.ui.theme.color.redTheme
 import ua.acclorite.book_story.ui.theme.color.yellow2Theme
 import ua.acclorite.book_story.ui.theme.color.yellowTheme
-import ua.acclorite.book_story.ui.theme.model.Theme
-import ua.acclorite.book_story.ui.theme.model.ThemeContrast
 
 
 @Composable

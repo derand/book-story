@@ -11,6 +11,7 @@ import androidx.compose.runtime.Immutable
 import ua.acclorite.book_story.core.helpers.compareByWithOrder
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.library.Category
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 
 /**
  * One page of the Library pager, and one tab. [category] is the stored one, so

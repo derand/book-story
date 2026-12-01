@@ -29,6 +29,7 @@ import ua.acclorite.book_story.data.settings.SettingsManager
 import ua.acclorite.book_story.domain.model.file.BookSource
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
+import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
 import ua.acclorite.book_story.domain.repository.FileSystemRepository
 import ua.acclorite.book_story.domain.service.CoverImageHandler
 import ua.acclorite.book_story.domain.service.FileProvider
@@ -39,7 +40,6 @@ import ua.acclorite.book_story.domain.use_case.file_system.GetBookFromFileUseCas
 import ua.acclorite.book_story.domain.use_case.file_system.GetBookSourcesUseCase
 import ua.acclorite.book_story.domain.use_case.file_system.GetFilesUseCase
 import ua.acclorite.book_story.domain.use_case.file_system.ObserveLibraryFilesUseCase
-import ua.acclorite.book_story.presentation.browse.model.BrowseSortOrder
 import java.time.Duration
 
 /**

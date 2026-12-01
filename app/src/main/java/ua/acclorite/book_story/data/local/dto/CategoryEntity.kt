@@ -9,7 +9,7 @@ package ua.acclorite.book_story.data.local.dto
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 
 @Entity
 data class CategoryEntity(

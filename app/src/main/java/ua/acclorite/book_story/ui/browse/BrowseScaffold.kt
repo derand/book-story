@@ -12,17 +12,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.pulltorefresh.PullToRefreshState
-import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.pulltorefresh.PullToRefreshState
+import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
 import ua.acclorite.book_story.presentation.browse.BrowseEvent
-import ua.acclorite.book_story.ui.common.components.common.ListRefreshIndicator
 import ua.acclorite.book_story.presentation.browse.BrowseState
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
+import ua.acclorite.book_story.ui.common.components.common.ListRefreshIndicator
 import ua.acclorite.book_story.ui.theme.DefaultTransition
 
 @OptIn(ExperimentalMaterial3Api::class)

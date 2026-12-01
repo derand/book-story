@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import ua.acclorite.book_story.data.settings.SettingsManager
-import ua.acclorite.book_story.presentation.reader.model.ReaderColorEffects
-import ua.acclorite.book_story.presentation.reader.model.ReaderTextAlignment
+import ua.acclorite.book_story.domain.model.settings.ReaderColorEffects
+import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
 import ua.acclorite.book_story.ui.reader.model.ReaderControls
 import ua.acclorite.book_story.ui.reader.model.ReaderLook
 import ua.acclorite.book_story.ui.reader.model.ReaderTextLook

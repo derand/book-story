@@ -7,8 +7,8 @@
 package ua.acclorite.book_story.ui.library
 
 import androidx.compose.runtime.Composable
-import ua.acclorite.book_story.presentation.library.model.LibraryLayout
-import ua.acclorite.book_story.presentation.library.model.LibraryTitlePosition
+import ua.acclorite.book_story.domain.model.settings.LibraryLayout
+import ua.acclorite.book_story.domain.model.settings.LibraryTitlePosition
 import ua.acclorite.book_story.presentation.library.model.SelectableBook
 
 @Composable
