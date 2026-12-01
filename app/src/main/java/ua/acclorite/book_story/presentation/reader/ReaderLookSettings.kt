@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.sp
 import ua.acclorite.book_story.data.settings.SettingsManager
 import ua.acclorite.book_story.domain.model.settings.ReaderColorEffects
 import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
+import ua.acclorite.book_story.ui.common.helpers.value
+import ua.acclorite.book_story.ui.reader.data.ReaderData
 import ua.acclorite.book_story.ui.reader.model.ReaderControls
 import ua.acclorite.book_story.ui.reader.model.ReaderLook
 import ua.acclorite.book_story.ui.reader.model.ReaderTextLook
@@ -41,7 +43,7 @@ fun SettingsManager.readerLook(fontColor: Color, backgroundColor: Color): Reader
     val imagesWidthFraction = ReaderLookUnits.imagesWidth(imagesWidth.value)
     return ReaderLook(
         text = ReaderTextLook(
-            fontFamily = fontFamily.value,
+            fontFamily = ReaderData.font(fontId.value),
             fontColor = fontColor,
             fontSize = fontSize.value.sp,
             lineHeight = ReaderLookUnits.lineHeight(fontSize.value, lineHeight.value),

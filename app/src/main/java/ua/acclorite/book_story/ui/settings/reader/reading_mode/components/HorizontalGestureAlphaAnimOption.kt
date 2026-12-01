@@ -12,6 +12,7 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.domain.model.settings.ReaderHorizontalGesture
 import ua.acclorite.book_story.ui.common.components.settings.SwitchWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.theme.ExpandingTransition
 
 @Composable

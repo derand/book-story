@@ -45,6 +45,7 @@ import ua.acclorite.book_story.domain.model.settings.ThemeContrast
 import ua.acclorite.book_story.ui.common.components.common.StyledText
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.helpers.isDark
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.settings.components.SettingsSubcategoryTitle
 import ua.acclorite.book_story.ui.theme.LocalPowerSaveMode
 import ua.acclorite.book_story.ui.theme.animatedColorScheme

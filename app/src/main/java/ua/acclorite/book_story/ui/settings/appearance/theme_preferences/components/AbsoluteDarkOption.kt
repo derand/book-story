@@ -12,6 +12,7 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.ui.common.components.settings.SwitchWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.helpers.isDark
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.theme.ExpandingTransition
 import ua.acclorite.book_story.ui.theme.LocalPowerSaveMode
 

@@ -8,7 +8,6 @@
 
 package ua.acclorite.book_story.data.settings
 
-import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
@@ -51,14 +50,15 @@ import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
 import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
 import ua.acclorite.book_story.domain.model.settings.Theme
 import ua.acclorite.book_story.domain.model.settings.ThemeContrast
-import ua.acclorite.book_story.ui.reader.data.ReaderData
-import ua.acclorite.book_story.ui.reader.model.FontWithName
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val TAG = "SettingsManager"
+
+/** The id of the first font in the reader's list, the system default. */
+const val DEFAULT_FONT_ID = "default"
 
 @Suppress("UNCHECKED_CAST")
 @Singleton
@@ -155,11 +155,9 @@ class SettingsManager @Inject constructor(
     )
 
     /* ------ Reader ----------------------------- */
-    val fontFamily = setting<FontWithName, String>(
-        key = stringPreferencesKey("font"), default = ReaderData.fonts[0],
-        serialize = { it.id }, deserialize = { id ->
-            ReaderData.fonts.find { it.id == id } ?: ReaderData.fonts[0]
-        }
+    /** The reader font's id; `ui` turns it into a font, an unknown id into the default one. */
+    val fontId = setting<String, String>(
+        key = stringPreferencesKey("font"), default = DEFAULT_FONT_ID
     )
     val fontThickness = setting<ReaderFontThickness, String>(
         key = stringPreferencesKey("font_thickness"), default = ReaderFontThickness.NORMAL,
@@ -311,16 +309,6 @@ class SettingsManager @Inject constructor(
         key = booleanPreferencesKey("disable_scrolling"), default = false
     )
 
-    /**
-     * Whether anything can turn a page. The step and the animation belong to the
-     * turn itself rather than to the trigger that asked for it, so any one of
-     * the three being on is enough for their settings to matter — and the third
-     * is not a gesture at all, which is exactly why it is easy to forget here.
-     */
-    val pageTurnEnabled: Boolean
-        @Composable get() = horizontalGesture.value != ReaderHorizontalGesture.OFF ||
-                tapPaging.value != ReaderTapPaging.OFF ||
-                volumePaging.value != ReaderVolumePaging.OFF
     val bottomBarPadding = setting<Int, Int>(
         key = intPreferencesKey("bottom_bar_padding"), default = 0
     )

@@ -12,6 +12,7 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.domain.model.settings.ReaderScreenOrientation
 import ua.acclorite.book_story.ui.common.components.settings.ChipsWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.common.model.ListItem
 
 @Composable

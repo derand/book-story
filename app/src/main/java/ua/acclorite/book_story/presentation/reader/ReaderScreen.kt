@@ -48,6 +48,7 @@ import ua.acclorite.book_story.ui.common.helpers.LocalSettings
 import ua.acclorite.book_story.ui.common.helpers.ProvideBookImages
 import ua.acclorite.book_story.ui.common.helpers.isDark
 import ua.acclorite.book_story.ui.common.helpers.setBrightness
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.reader.ReaderContent
 import ua.acclorite.book_story.ui.reader.ReaderEffects
 import kotlin.math.roundToInt

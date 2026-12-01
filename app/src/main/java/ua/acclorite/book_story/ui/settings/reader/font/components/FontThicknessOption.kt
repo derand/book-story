@@ -13,7 +13,9 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.domain.model.settings.ReaderFontThickness
 import ua.acclorite.book_story.ui.common.components.settings.ChipsWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.readerFont
 import ua.acclorite.book_story.ui.common.helpers.thickness
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.common.model.ListItem
 
 @Composable
@@ -28,7 +30,7 @@ fun FontThicknessOption() {
                 title = stringResource(id = item.title),
                 textStyle = {
                     MaterialTheme.typography.labelLarge.copy(
-                        fontFamily = settings.fontFamily.value.font,
+                        fontFamily = settings.readerFont.font,
                         fontWeight = item.thickness
                     )
                 },

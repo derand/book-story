@@ -23,6 +23,7 @@ import ua.acclorite.book_story.presentation.navigator.Screen
 import ua.acclorite.book_story.ui.browse.BrowseContent
 import ua.acclorite.book_story.ui.browse.BrowseEffects
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 
 @Parcelize
 object BrowseScreen : Screen, Parcelable {

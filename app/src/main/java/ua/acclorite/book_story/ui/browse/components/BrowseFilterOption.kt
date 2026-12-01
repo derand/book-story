@@ -27,6 +27,7 @@ import ua.acclorite.book_story.core.data.ExtensionsData
 import ua.acclorite.book_story.core.helpers.toggle
 import ua.acclorite.book_story.ui.common.components.common.StyledText
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 
 fun LazyListScope.BrowseFilterOption() {
     items(ExtensionsData.fileExtensions, key = { it }) {

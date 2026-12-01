@@ -6,15 +6,15 @@
 
 package ua.acclorite.book_story.data.settings.model
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.datastore.preferences.core.Preferences
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-@Stable
+/**
+ * One stored setting. Plain state with no Compose in it: a composable reads it
+ * through the `value` extension in `ui/common/helpers`, a model through [flow].
+ */
 class Setting<T, P>(
     val key: Preferences.Key<P>,
     private val default: T,
@@ -24,12 +24,10 @@ class Setting<T, P>(
     private val onUnreadable: (P, Exception) -> Unit = { _, _ -> }
 ) {
     private val _value = MutableStateFlow<T>(default)
-    val value: T
-        @Composable get() = _value.collectAsStateWithLifecycle().value
     val lastValue: T
         get() = _value.value
 
-    /** [value] for a model: what a composable reads, as it changes. */
+    /** The value as it changes; what a composable reads through `value`. */
     val flow: StateFlow<T> = _value.asStateFlow()
 
     /**

@@ -14,12 +14,13 @@ import kotlinx.collections.immutable.persistentListOf
 import ua.acclorite.book_story.R
 import ua.acclorite.book_story.core.ui.UIText
 import ua.acclorite.book_story.core.ui.provideVariableFontFamily
+import ua.acclorite.book_story.data.settings.DEFAULT_FONT_ID
 import ua.acclorite.book_story.ui.reader.model.FontWithName
 
 object ReaderData {
     val fonts = persistentListOf(
         FontWithName(
-            "default",
+            DEFAULT_FONT_ID,
             UIText.StringResource(R.string.default_string),
             FontFamily.Default
         ),
@@ -153,4 +154,7 @@ object ReaderData {
             )
         )
     )
+
+    /** The font stored under [id], or the default one for an id this build does not know. */
+    fun font(id: String): FontWithName = fonts.find { it.id == id } ?: fonts[0]
 }
