@@ -13,6 +13,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import ua.acclorite.book_story.BuildConfig
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.data.local.room.DatabaseSnapshot
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.model.backup.BackupResult
 import java.io.File
 import java.io.FilterOutputStream
 import java.io.OutputStream
@@ -144,12 +146,6 @@ class BackupWriter @Inject constructor(
         closeEntry()
     }
 }
-
-/** What a finished backup holds, and how large it came out. */
-data class BackupResult(
-    val manifest: BackupManifest,
-    val bytes: Long
-)
 
 private class CountingOutputStream(out: OutputStream) : FilterOutputStream(out) {
     var count = 0L

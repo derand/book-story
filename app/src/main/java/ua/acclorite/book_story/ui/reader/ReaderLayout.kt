@@ -37,14 +37,15 @@ import androidx.compose.ui.unit.dp
 import ua.acclorite.book_story.R
 import ua.acclorite.book_story.domain.model.reader.ReaderText
 import ua.acclorite.book_story.domain.model.reader.SearchMatch
+import ua.acclorite.book_story.domain.model.settings.ReaderHorizontalGesture
+import ua.acclorite.book_story.domain.model.settings.ReaderTapPaging
+import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
 import ua.acclorite.book_story.presentation.reader.ReaderEvent
-import ua.acclorite.book_story.presentation.reader.model.ReaderHorizontalGesture
-import ua.acclorite.book_story.presentation.reader.model.ReaderTapPaging
-import ua.acclorite.book_story.presentation.reader.model.ReaderVolumePaging
 import ua.acclorite.book_story.ui.common.components.common.LazyColumnWithScrollbar
 import ua.acclorite.book_story.ui.common.components.common.SelectionContainer
 import ua.acclorite.book_story.ui.common.components.common.SpacedItem
 import ua.acclorite.book_story.ui.common.helpers.showToast
+import ua.acclorite.book_story.ui.common.helpers.thickness
 import ua.acclorite.book_story.ui.reader.model.ReaderControls
 import ua.acclorite.book_story.ui.reader.model.ReaderLook
 

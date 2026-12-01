@@ -13,6 +13,8 @@ import androidx.compose.ui.text.font.FontStyle
 import ua.acclorite.book_story.R
 import ua.acclorite.book_story.ui.common.components.settings.SegmentedButtonWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.readerFont
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.common.model.ListItem
 
 @Composable
@@ -27,7 +29,7 @@ fun FontStyleOption() {
                 title = stringResource(id = R.string.font_style_normal),
                 textStyle = {
                     MaterialTheme.typography.labelLarge.copy(
-                        fontFamily = settings.fontFamily.value.font,
+                        fontFamily = settings.readerFont.font,
                         fontStyle = FontStyle.Normal
                     )
                 },
@@ -38,7 +40,7 @@ fun FontStyleOption() {
                 title = stringResource(id = R.string.font_style_italic),
                 textStyle = {
                     MaterialTheme.typography.labelLarge.copy(
-                        fontFamily = settings.fontFamily.value.font,
+                        fontFamily = settings.readerFont.font,
                         fontStyle = FontStyle.Italic
                     )
                 },

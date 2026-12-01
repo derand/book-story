@@ -17,6 +17,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
 import java.io.File
 
 /**
@@ -158,7 +159,7 @@ class RestoreSwapTest {
 
         assertFalse(staging.exists())
         assertFalse(marker.exists())
-        assertFalse(RestoreOutcome.fromJson(note.readText()).failed)
+        assertFalse(restoreOutcomeFromJson(note.readText()).failed)
     }
 
     @Test
@@ -199,7 +200,7 @@ class RestoreSwapTest {
         swapPendingRestore(targets)
 
         assertRestored()
-        val outcome = RestoreOutcome.fromJson(note.readText())
+        val outcome = restoreOutcomeFromJson(note.readText())
         assertEquals(2, outcome.books)
         assertEquals(5, outcome.sessions)
         assertEquals(sources, outcome.sources)
@@ -248,7 +249,7 @@ class RestoreSwapTest {
 
         assertFalse(staging.exists())
         assertFalse(marker.exists())
-        assertTrue(RestoreOutcome.fromJson(note.readText()).failed)
+        assertTrue(restoreOutcomeFromJson(note.readText()).failed)
         assertEquals("live settings", targets.dataStore.readText())
     }
 
@@ -262,7 +263,7 @@ class RestoreSwapTest {
 
         assertFalse(staging.exists())
         assertFalse(marker.exists())
-        val outcome = RestoreOutcome.fromJson(note.readText())
+        val outcome = restoreOutcomeFromJson(note.readText())
         assertTrue(outcome.failed)
         assertEquals(2, outcome.books)
     }
@@ -294,7 +295,7 @@ class RestoreSwapTest {
         swapPendingRestore(targets)
 
         assertFalse(staging.exists())
-        assertTrue(RestoreOutcome.fromJson(note.readText()).failed)
+        assertTrue(restoreOutcomeFromJson(note.readText()).failed)
         assertEquals("live settings", targets.dataStore.readText())
     }
 

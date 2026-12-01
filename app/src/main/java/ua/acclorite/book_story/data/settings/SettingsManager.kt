@@ -8,7 +8,6 @@
 
 package ua.acclorite.book_story.data.settings
 
-import androidx.compose.runtime.Composable
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
@@ -33,26 +32,25 @@ import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.data.local.data_store.DataStore
 import ua.acclorite.book_story.data.settings.model.Setting
 import ua.acclorite.book_story.domain.model.library.Category
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
-import ua.acclorite.book_story.presentation.browse.model.BrowseSortOrder
-import ua.acclorite.book_story.presentation.library.model.LibraryLayout
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
-import ua.acclorite.book_story.presentation.library.model.LibraryTitlePosition
-import ua.acclorite.book_story.presentation.reader.model.ReaderColorEffects
-import ua.acclorite.book_story.presentation.reader.model.ReaderFontThickness
-import ua.acclorite.book_story.presentation.reader.model.ReaderHorizontalGesture
-import ua.acclorite.book_story.presentation.reader.model.ReaderProgressCount
-import ua.acclorite.book_story.presentation.reader.model.ReaderScreenOrientation
-import ua.acclorite.book_story.presentation.reader.model.ReaderTapPaging
-import ua.acclorite.book_story.presentation.reader.model.ReaderTextAlignment
-import ua.acclorite.book_story.presentation.reader.model.ReaderVolumePaging
-import ua.acclorite.book_story.ui.reader.data.ReaderData
-import ua.acclorite.book_story.ui.reader.model.FontWithName
-import ua.acclorite.book_story.ui.theme.model.DarkTheme
-import ua.acclorite.book_story.ui.theme.model.HorizontalAlignment
-import ua.acclorite.book_story.ui.theme.model.PureDark
-import ua.acclorite.book_story.ui.theme.model.Theme
-import ua.acclorite.book_story.ui.theme.model.ThemeContrast
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
+import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
+import ua.acclorite.book_story.domain.model.settings.DarkTheme
+import ua.acclorite.book_story.domain.model.settings.HorizontalAlignment
+import ua.acclorite.book_story.domain.model.settings.LibraryLayout
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
+import ua.acclorite.book_story.domain.model.settings.LibraryTitlePosition
+import ua.acclorite.book_story.domain.model.settings.PureDark
+import ua.acclorite.book_story.domain.model.settings.ReaderColorEffects
+import ua.acclorite.book_story.domain.model.settings.ReaderFontThickness
+import ua.acclorite.book_story.domain.model.settings.ReaderHorizontalGesture
+import ua.acclorite.book_story.domain.model.settings.ReaderProgressCount
+import ua.acclorite.book_story.domain.model.settings.ReaderScreenOrientation
+import ua.acclorite.book_story.domain.model.settings.ReaderTapPaging
+import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
+import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
+import ua.acclorite.book_story.domain.model.settings.Theme
+import ua.acclorite.book_story.domain.model.settings.ThemeContrast
+import ua.acclorite.book_story.domain.service.StatisticsSettings
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
@@ -60,11 +58,14 @@ import javax.inject.Singleton
 
 private const val TAG = "SettingsManager"
 
+/** The id of the first font in the reader's list, the system default. */
+const val DEFAULT_FONT_ID = "default"
+
 @Suppress("UNCHECKED_CAST")
 @Singleton
 class SettingsManager @Inject constructor(
     private val dataStore: DataStore
-) {
+) : StatisticsSettings {
     // A failed read or write is logged, not thrown: thrown from here it would
     // crash the app, and a stored value that fails would fail on every start.
     private val scope = CoroutineScope(
@@ -153,13 +154,12 @@ class SettingsManager @Inject constructor(
     val collectStatistics = setting<Boolean, Boolean>(
         key = booleanPreferencesKey("collect_statistics"), default = true
     )
+    override val isCollectingStatistics: Boolean get() = collectStatistics.lastValue
 
     /* ------ Reader ----------------------------- */
-    val fontFamily = setting<FontWithName, String>(
-        key = stringPreferencesKey("font"), default = ReaderData.fonts[0],
-        serialize = { it.id }, deserialize = { id ->
-            ReaderData.fonts.find { it.id == id } ?: ReaderData.fonts[0]
-        }
+    /** The reader font's id; `ui` turns it into a font, an unknown id into the default one. */
+    val fontId = setting<String, String>(
+        key = stringPreferencesKey("font"), default = DEFAULT_FONT_ID
     )
     val fontThickness = setting<ReaderFontThickness, String>(
         key = stringPreferencesKey("font_thickness"), default = ReaderFontThickness.NORMAL,
@@ -311,16 +311,6 @@ class SettingsManager @Inject constructor(
         key = booleanPreferencesKey("disable_scrolling"), default = false
     )
 
-    /**
-     * Whether anything can turn a page. The step and the animation belong to the
-     * turn itself rather than to the trigger that asked for it, so any one of
-     * the three being on is enough for their settings to matter — and the third
-     * is not a gesture at all, which is exactly why it is easy to forget here.
-     */
-    val pageTurnEnabled: Boolean
-        @Composable get() = horizontalGesture.value != ReaderHorizontalGesture.OFF ||
-                tapPaging.value != ReaderTapPaging.OFF ||
-                volumePaging.value != ReaderVolumePaging.OFF
     val bottomBarPadding = setting<Int, Int>(
         key = intPreferencesKey("bottom_bar_padding"), default = 0
     )

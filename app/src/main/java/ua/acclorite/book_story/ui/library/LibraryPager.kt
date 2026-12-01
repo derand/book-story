@@ -12,11 +12,11 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import ua.acclorite.book_story.domain.model.settings.LibraryLayout
+import ua.acclorite.book_story.domain.model.settings.LibraryTitlePosition
 import ua.acclorite.book_story.presentation.library.LibraryEvent
 import ua.acclorite.book_story.presentation.library.LibraryState
-import ua.acclorite.book_story.presentation.library.model.LibraryLayout
 import ua.acclorite.book_story.presentation.library.model.LibraryPage
-import ua.acclorite.book_story.presentation.library.model.LibraryTitlePosition
 import ua.acclorite.book_story.presentation.library.model.pageAt
 import ua.acclorite.book_story.ui.theme.DefaultTransition
 

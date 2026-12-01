@@ -15,12 +15,12 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
-import ua.acclorite.book_story.presentation.reader.model.ReaderFontThickness
-import ua.acclorite.book_story.presentation.reader.model.ReaderHorizontalGesture
-import ua.acclorite.book_story.presentation.reader.model.ReaderTapPaging
-import ua.acclorite.book_story.presentation.reader.model.ReaderTextAlignment
-import ua.acclorite.book_story.presentation.reader.model.ReaderVolumePaging
-import ua.acclorite.book_story.ui.theme.model.HorizontalAlignment
+import ua.acclorite.book_story.domain.model.settings.HorizontalAlignment
+import ua.acclorite.book_story.domain.model.settings.ReaderFontThickness
+import ua.acclorite.book_story.domain.model.settings.ReaderHorizontalGesture
+import ua.acclorite.book_story.domain.model.settings.ReaderTapPaging
+import ua.acclorite.book_story.domain.model.settings.ReaderTextAlignment
+import ua.acclorite.book_story.domain.model.settings.ReaderVolumePaging
 
 /**
  * How the reader draws a book, with the reader settings already turned into

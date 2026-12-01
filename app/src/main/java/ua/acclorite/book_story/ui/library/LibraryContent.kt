@@ -12,12 +12,12 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.focus.FocusRequester
 import ua.acclorite.book_story.domain.model.library.Category
+import ua.acclorite.book_story.domain.model.settings.LibraryLayout
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
+import ua.acclorite.book_story.domain.model.settings.LibraryTitlePosition
 import ua.acclorite.book_story.presentation.library.LibraryEvent
 import ua.acclorite.book_story.presentation.library.LibraryState
-import ua.acclorite.book_story.presentation.library.model.LibraryLayout
 import ua.acclorite.book_story.presentation.library.model.LibraryPage
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
-import ua.acclorite.book_story.presentation.library.model.LibraryTitlePosition
 import ua.acclorite.book_story.presentation.settings.CategoriesEvent
 
 @OptIn(ExperimentalMaterial3Api::class)

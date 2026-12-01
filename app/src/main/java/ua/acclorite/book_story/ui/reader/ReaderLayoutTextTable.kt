@@ -32,12 +32,13 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import ua.acclorite.book_story.domain.model.reader.ReaderText.Table
-import ua.acclorite.book_story.domain.model.reader.TableAlignment
 import ua.acclorite.book_story.domain.model.reader.SearchMatch
+import ua.acclorite.book_story.domain.model.reader.TableAlignment
 import ua.acclorite.book_story.presentation.reader.ReaderEvent
 import ua.acclorite.book_story.ui.common.components.common.StyledText
-import kotlin.math.ceil
+import ua.acclorite.book_story.ui.common.helpers.thickness
 import ua.acclorite.book_story.ui.reader.model.ReaderTextLook
+import kotlin.math.ceil
 
 private val CELL_PADDING = 8.dp
 private val LINE_THICKNESS = 1.dp

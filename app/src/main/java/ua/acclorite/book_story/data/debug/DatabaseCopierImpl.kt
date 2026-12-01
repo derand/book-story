@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.data.local.room.DatabaseSnapshot
+import ua.acclorite.book_story.domain.service.DatabaseCopier
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -29,16 +30,16 @@ private const val DIRECTORY = "debug"
  * the app's own external files directory instead, which adb reads directly.
  */
 @Singleton
-class DatabaseCopier @Inject constructor(
+class DatabaseCopierImpl @Inject constructor(
     private val application: Application,
     private val snapshot: DatabaseSnapshot
-) {
+) : DatabaseCopier {
 
     /**
      * Copies the database out as one consistent file — see [DatabaseSnapshot]
      * for why that takes a checkpoint — and returns where it landed.
      */
-    suspend fun copy(): File = withContext(Dispatchers.IO) {
+    override suspend fun copy(): String = withContext(Dispatchers.IO) {
         val destination = File(application.getExternalFilesDir(null), DIRECTORY).apply {
             mkdirs()
         }
@@ -46,6 +47,6 @@ class DatabaseCopier @Inject constructor(
         val copied = snapshot.copyTo(File(destination, snapshot.file.name))
 
         logI(TAG, "Copied ${copied.length()} bytes to ${copied.path}.")
-        copied
+        copied.path
     }
 }

@@ -9,11 +9,11 @@ package ua.acclorite.book_story.domain.use_case.cache
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ua.acclorite.book_story.data.cache.ParseCache
+import ua.acclorite.book_story.domain.service.ParseCacheStorage
 import javax.inject.Inject
 
 class ClearParseCacheUseCase @Inject constructor(
-    private val parseCache: ParseCache
+    private val parseCache: ParseCacheStorage
 ) {
 
     /** Deletes every entry with its image files, on IO. */

@@ -10,16 +10,16 @@ package ua.acclorite.book_story.domain.use_case.statistics
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.core.log.messageForLog
-import ua.acclorite.book_story.data.settings.SettingsManager
 import ua.acclorite.book_story.domain.model.statistics.ReadingSession
 import ua.acclorite.book_story.domain.repository.StatisticsRepository
+import ua.acclorite.book_story.domain.service.StatisticsSettings
 import javax.inject.Inject
 
 private const val TAG = "RecordReadingSession"
 
 class RecordReadingSessionUseCase @Inject constructor(
     private val statisticsRepository: StatisticsRepository,
-    private val settings: SettingsManager
+    private val settings: StatisticsSettings
 ) {
 
     /**
@@ -43,7 +43,7 @@ class RecordReadingSessionUseCase @Inject constructor(
         coveragePercent: Float,
         reachedEnd: Boolean
     ): ReadingSession? {
-        if (!settings.collectStatistics.lastValue) return null
+        if (!settings.isCollectingStatistics) return null
 
         val session = ReadingSession.endedAt(
             bookId = bookId,

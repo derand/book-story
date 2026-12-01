@@ -13,6 +13,8 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.core.log.messageForLog
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.model.backup.RestoreOutcome
 import java.io.File
 
 private const val TAG = "RestoreSwap"
@@ -100,7 +102,7 @@ private fun runSwap(targets: RestoreTargets) {
         return
     }
 
-    val manifest = runCatching { BackupManifest.fromJson(manifestFile.readText()) }.getOrNull()
+    val manifest = runCatching { backupManifestFromJson(manifestFile.readText()) }.getOrNull()
     // Unreadable is counted as one attempt made: whatever wrote it half did not
     // get far, and a marker that never parses must not be retried forever.
     var attempts = marker.readText().trim().toIntOrNull() ?: 1

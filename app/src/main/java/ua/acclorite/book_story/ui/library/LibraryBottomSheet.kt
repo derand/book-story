@@ -9,10 +9,10 @@ package ua.acclorite.book_story.ui.library
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
 import ua.acclorite.book_story.core.BottomSheet
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 import ua.acclorite.book_story.presentation.library.LibraryEvent
 import ua.acclorite.book_story.presentation.library.LibraryScreen
 import ua.acclorite.book_story.presentation.library.model.LibraryPage
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
 import ua.acclorite.book_story.presentation.settings.CategoriesEvent
 
 @Composable

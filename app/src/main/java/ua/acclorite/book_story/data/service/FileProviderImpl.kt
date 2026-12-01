@@ -25,7 +25,6 @@ import ua.acclorite.book_story.data.model.file.CachedFileCompat
 import ua.acclorite.book_story.data.storage.OwnedBookFiles
 import ua.acclorite.book_story.domain.model.file.BookSource
 import ua.acclorite.book_story.domain.model.library.Book
-import ua.acclorite.book_story.domain.service.FileProvider
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 

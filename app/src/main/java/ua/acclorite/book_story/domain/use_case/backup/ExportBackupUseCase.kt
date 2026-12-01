@@ -15,9 +15,9 @@ import kotlinx.coroutines.withContext
 import ua.acclorite.book_story.core.helpers.runCatchingCancellable
 import ua.acclorite.book_story.core.log.logW
 import ua.acclorite.book_story.core.log.messageForLog
-import ua.acclorite.book_story.data.backup.BackupManifest
-import ua.acclorite.book_story.data.backup.BackupResult
-import ua.acclorite.book_story.data.backup.BackupWriter
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.model.backup.BackupResult
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import ua.acclorite.book_story.domain.use_case.file_system.GetBookSourcesUseCase
 import javax.inject.Inject
 
@@ -25,7 +25,7 @@ private const val TAG = "ExportBackup"
 
 class ExportBackupUseCase @Inject constructor(
     private val application: Application,
-    private val backupWriter: BackupWriter,
+    private val backupRepository: BackupRepository,
     private val getBookSourcesUseCase: GetBookSourcesUseCase
 ) {
 
@@ -53,7 +53,7 @@ class ExportBackupUseCase @Inject constructor(
             // shorter archive written over a longer one would keep its tail.
             val output = application.contentResolver.openOutputStream(uri, "wt")
                 ?: throw IllegalStateException("The chosen file could not be opened.")
-            output.use { backupWriter.write(it, sources) }
+            output.use { backupRepository.write(it, sources) }
         }.onFailure {
             logW(TAG, "Could not write the backup: ${it.messageForLog()}")
             runCatching { DocumentsContract.deleteDocument(application.contentResolver, uri) }

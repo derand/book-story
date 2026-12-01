@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-package ua.acclorite.book_story.presentation.browse.model
+package ua.acclorite.book_story.domain.model.settings
 
 
-enum class BrowseSortOrder {
+enum class LibrarySortOrder {
     NAME,
-    FILE_FORMAT,
-    LAST_MODIFIED,
-    FILE_SIZE,
+    LAST_READ,
+    PROGRESS,
+    AUTHOR
 }

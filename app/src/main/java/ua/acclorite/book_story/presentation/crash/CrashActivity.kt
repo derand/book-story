@@ -12,10 +12,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.core.view.WindowCompat
+import ua.acclorite.book_story.domain.model.settings.PureDark
+import ua.acclorite.book_story.domain.model.settings.Theme
+import ua.acclorite.book_story.domain.model.settings.ThemeContrast
 import ua.acclorite.book_story.ui.theme.BookStoryTheme
-import ua.acclorite.book_story.ui.theme.model.PureDark
-import ua.acclorite.book_story.ui.theme.model.Theme
-import ua.acclorite.book_story.ui.theme.model.ThemeContrast
 
 class CrashActivity : AppCompatActivity() {
 

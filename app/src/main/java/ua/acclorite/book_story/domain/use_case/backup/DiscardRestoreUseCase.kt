@@ -9,15 +9,15 @@ package ua.acclorite.book_story.domain.use_case.backup
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ua.acclorite.book_story.data.backup.RestoreStaging
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import javax.inject.Inject
 
 class DiscardRestoreUseCase @Inject constructor(
-    private val restoreStaging: RestoreStaging
+    private val backupRepository: BackupRepository
 ) {
 
     /** Drops a staged backup the user decided not to restore. */
     suspend operator fun invoke() = withContext(Dispatchers.IO) {
-        restoreStaging.discard()
+        backupRepository.discardStaged()
     }
 }

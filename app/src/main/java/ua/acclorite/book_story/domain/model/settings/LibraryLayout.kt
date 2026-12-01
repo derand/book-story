@@ -4,13 +4,12 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-package ua.acclorite.book_story.presentation.browse.model
+package ua.acclorite.book_story.domain.model.settings
 
 import androidx.annotation.StringRes
 import ua.acclorite.book_story.R
 
-
-enum class BrowseLayout(@StringRes val title: Int) {
-    LIST(R.string.layout_list),
-    GRID(R.string.layout_grid)
+enum class LibraryLayout(@StringRes val title: Int) {
+    GRID(R.string.layout_grid),
+    LIST(R.string.layout_list)
 }

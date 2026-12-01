@@ -11,6 +11,7 @@ import ua.acclorite.book_story.core.data.ExtensionsData
 import ua.acclorite.book_story.core.helpers.compareByWithOrder
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.LibraryFiles
+import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
 
 /** How the user asked Browse to narrow and order what it lists. */
 data class BrowseListOptions(

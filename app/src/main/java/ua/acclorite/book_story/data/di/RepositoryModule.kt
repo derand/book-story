@@ -26,6 +26,7 @@ import ua.acclorite.book_story.data.parser.file.FileParser
 import ua.acclorite.book_story.data.parser.file.FileParserImpl
 import ua.acclorite.book_story.data.parser.text.TextParser
 import ua.acclorite.book_story.data.parser.text.TextParserImpl
+import ua.acclorite.book_story.data.repository.BackupRepositoryImpl
 import ua.acclorite.book_story.data.repository.BookRepositoryImpl
 import ua.acclorite.book_story.data.repository.CategoryRepositoryImpl
 import ua.acclorite.book_story.data.repository.ColorPresetRepositoryImpl
@@ -33,6 +34,7 @@ import ua.acclorite.book_story.data.repository.FileSystemRepositoryImpl
 import ua.acclorite.book_story.data.repository.HistoryRepositoryImpl
 import ua.acclorite.book_story.data.repository.PermissionRepositoryImpl
 import ua.acclorite.book_story.data.repository.StatisticsRepositoryImpl
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import ua.acclorite.book_story.domain.repository.BookRepository
 import ua.acclorite.book_story.domain.repository.CategoryRepository
 import ua.acclorite.book_story.domain.repository.ColorPresetRepository
@@ -62,6 +64,12 @@ abstract class RepositoryModule {
     abstract fun bindHistoryRepository(
         historyRepositoryImpl: HistoryRepositoryImpl
     ): HistoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(
+        backupRepositoryImpl: BackupRepositoryImpl
+    ): BackupRepository
 
     @Binds
     @Singleton

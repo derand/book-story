@@ -22,6 +22,7 @@ import ua.acclorite.book_story.ui.browse.components.BrowseSortSubcategory
 import ua.acclorite.book_story.ui.common.components.common.LazyColumnWithScrollbar
 import ua.acclorite.book_story.ui.common.components.modal_bottom_sheet.ModalBottomSheet
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.settings.browse.display.BrowseDisplaySubcategory
 
 private var initialPage = 0

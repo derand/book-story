@@ -17,9 +17,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import ua.acclorite.book_story.ui.theme.model.PureDark
-import ua.acclorite.book_story.ui.theme.model.Theme
-import ua.acclorite.book_story.ui.theme.model.ThemeContrast
+import ua.acclorite.book_story.domain.model.settings.PureDark
+import ua.acclorite.book_story.domain.model.settings.Theme
+import ua.acclorite.book_story.domain.model.settings.ThemeContrast
 
 @Composable
 fun BookStoryTheme(

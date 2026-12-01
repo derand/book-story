@@ -18,8 +18,10 @@ import ua.acclorite.book_story.domain.model.reader.activeColorPreset
 import ua.acclorite.book_story.presentation.settings.ColorPresetsEffect
 import ua.acclorite.book_story.presentation.settings.ColorPresetsState
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.isDark
 import ua.acclorite.book_story.ui.common.helpers.showToast
 import ua.acclorite.book_story.ui.common.helpers.title
+import ua.acclorite.book_story.ui.common.helpers.value
 
 /** Needs [LocalSettings]: a built-in preset is named after the theme it is applied in. */
 @Composable

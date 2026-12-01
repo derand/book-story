@@ -80,7 +80,9 @@ import ua.acclorite.book_story.ui.common.components.common.StyledText
 import ua.acclorite.book_story.ui.common.components.dialog.limitedEdit
 import ua.acclorite.book_story.ui.common.components.settings.ColorPickerWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.isDark
 import ua.acclorite.book_story.ui.common.helpers.title
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.settings.components.SettingsSubcategoryTitle
 import ua.acclorite.book_story.ui.theme.FadeTransitionPreservingSpace
 import ua.acclorite.book_story.ui.theme.Transitions

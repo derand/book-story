@@ -20,9 +20,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 import ua.acclorite.book_story.presentation.library.LibraryEvent
 import ua.acclorite.book_story.presentation.library.model.LibraryPage
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
 import ua.acclorite.book_story.presentation.library.model.pageAt
 import ua.acclorite.book_story.presentation.settings.CategoriesEvent
 import ua.acclorite.book_story.ui.common.components.common.LazyColumnWithScrollbar

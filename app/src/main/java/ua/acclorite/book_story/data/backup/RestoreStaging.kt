@@ -11,6 +11,8 @@ import android.app.Application
 import android.database.sqlite.SQLiteDatabase
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.data.local.room.DATABASE_VERSION
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.model.backup.RestoreException
 import java.io.File
 import java.io.InputStream
 import java.util.zip.ZipException
@@ -44,22 +46,6 @@ object RestoreFiles {
      * by the swap, deleted when its dialog is dismissed.
      */
     const val DONE_NOTE = "restore-done.json"
-}
-
-/**
- * Why a backup was refused. Every one of them leaves the library as it was.
- */
-class RestoreException(val reason: Reason, message: String) : Exception(message) {
-    enum class Reason {
-        /** No manifest, or one this app did not write. */
-        NOT_A_BACKUP,
-
-        /** The archive's layout or the database is newer than this app. */
-        TOO_NEW,
-
-        /** Unreadable, an entry that should not be there, or a bad database. */
-        DAMAGED
-    }
 }
 
 /**
@@ -225,7 +211,7 @@ internal fun unpackBackup(
  */
 internal fun checkManifest(text: String, maxSchema: Int): BackupManifest {
     val manifest = try {
-        BackupManifest.fromJson(text)
+        backupManifestFromJson(text)
     } catch (e: Exception) {
         throw RestoreException(
             RestoreException.Reason.NOT_A_BACKUP,

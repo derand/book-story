@@ -11,6 +11,7 @@ import org.junit.Test
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.library.libraryFiles
+import ua.acclorite.book_story.domain.model.settings.BrowseSortOrder
 
 /** What Browse lists out of a walk, now that the walk no longer narrows it. */
 class BrowseListingTest {

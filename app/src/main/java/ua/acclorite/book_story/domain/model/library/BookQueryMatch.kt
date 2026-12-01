@@ -29,7 +29,7 @@ fun bookSearchTokens(query: String): List<String> =
  * unfiltered list.
  *
  * The author is searched because the library is already organised by it (see
- * [ua.acclorite.book_story.presentation.library.model.LibrarySortOrder]), and an
+ * [ua.acclorite.book_story.domain.model.settings.LibrarySortOrder]), and an
  * unknown one contributes nothing: its placeholder is a label, not the name of
  * anybody's book.
  *

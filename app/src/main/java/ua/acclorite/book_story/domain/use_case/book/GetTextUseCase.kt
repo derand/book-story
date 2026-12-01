@@ -10,6 +10,7 @@ import ua.acclorite.book_story.core.helpers.mapCatchingCancellable
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.logI
 import ua.acclorite.book_story.core.log.messageForLog
+import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.reader.ParsedText
 import ua.acclorite.book_story.domain.model.reader.ReaderText
 import ua.acclorite.book_story.domain.repository.BookRepository
@@ -23,7 +24,7 @@ class GetTextUseCase @Inject constructor(
 
     suspend operator fun invoke(bookId: Int): ParsedText {
         logI(TAG, "Getting text from: [$bookId].")
-        if (bookId == -1) return ParsedText.EMPTY
+        if (bookId == Book.NO_ID) return ParsedText.EMPTY
 
         bookRepository.getText(bookId).mapCatchingCancellable { parsedText ->
             if (

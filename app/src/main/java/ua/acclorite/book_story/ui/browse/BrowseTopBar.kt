@@ -24,9 +24,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
 import ua.acclorite.book_story.R
+import ua.acclorite.book_story.domain.model.settings.BrowseLayout
 import ua.acclorite.book_story.presentation.browse.BrowseEvent
 import ua.acclorite.book_story.presentation.browse.BrowseState
-import ua.acclorite.book_story.presentation.browse.model.BrowseLayout
 import ua.acclorite.book_story.ui.common.components.common.IconButton
 import ua.acclorite.book_story.ui.common.components.common.SearchTextField
 import ua.acclorite.book_story.ui.common.components.common.StyledText

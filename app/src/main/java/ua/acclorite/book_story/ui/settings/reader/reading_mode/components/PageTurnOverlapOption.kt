@@ -13,6 +13,8 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.ui.common.components.settings.SliderWithTitle
 import ua.acclorite.book_story.ui.common.components.settings.lineLabel
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.pageTurnEnabled
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.theme.ExpandingTransition
 
 /** Half a line either way is a visible difference, a whole line a coarse jump. */

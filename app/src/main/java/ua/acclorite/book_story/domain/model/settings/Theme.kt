@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-package ua.acclorite.book_story.ui.theme.model
+package ua.acclorite.book_story.domain.model.settings
 
 import android.os.Build
 import androidx.annotation.StringRes

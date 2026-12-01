@@ -55,8 +55,11 @@ data class Book(
     val isOwnCopy: Boolean get() = originPath != null || originDocumentId != null
 
     companion object {
+        /** The id of a book that is not in the database: [default]'s, before a book loads. */
+        const val NO_ID = -1
+
         val default = Book(
-            id = -1,
+            id = NO_ID,
             title = "",
             author = UIText.StringValue(""),
             description = null,

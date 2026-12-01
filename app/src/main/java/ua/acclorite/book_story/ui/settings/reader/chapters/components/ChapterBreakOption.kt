@@ -13,6 +13,7 @@ import ua.acclorite.book_story.R
 import ua.acclorite.book_story.ui.common.components.settings.SliderWithTitle
 import ua.acclorite.book_story.ui.common.components.settings.lineLabel
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 
 /**
  * Quarters of a line, because this slider is judged by eye against running text

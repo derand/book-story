@@ -9,11 +9,11 @@ package ua.acclorite.book_story.domain.use_case.backup
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import ua.acclorite.book_story.data.backup.RestoreOutcomeNote
+import ua.acclorite.book_story.domain.repository.BackupRepository
 import javax.inject.Inject
 
 class DismissRestoreNoticeUseCase @Inject constructor(
-    private val restoreOutcomeNote: RestoreOutcomeNote
+    private val backupRepository: BackupRepository
 ) {
 
     /**
@@ -22,6 +22,6 @@ class DismissRestoreNoticeUseCase @Inject constructor(
      * has not told anybody anything.
      */
     suspend operator fun invoke() = withContext(Dispatchers.IO) {
-        restoreOutcomeNote.clear()
+        backupRepository.clearRestoreOutcome()
     }
 }

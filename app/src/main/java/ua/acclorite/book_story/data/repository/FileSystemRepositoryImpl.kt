@@ -20,10 +20,12 @@ import ua.acclorite.book_story.data.model.file.CachedFile
 import ua.acclorite.book_story.data.model.file.CachedFileCompat
 import ua.acclorite.book_story.data.parser.cover.CoverParser
 import ua.acclorite.book_story.data.parser.file.FileParser
+import ua.acclorite.book_story.data.service.FileProvider
+import ua.acclorite.book_story.domain.model.file.BookSource
+import ua.acclorite.book_story.domain.model.file.DocumentIdentity
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.repository.FileSystemRepository
-import ua.acclorite.book_story.domain.service.FileProvider
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -98,4 +100,12 @@ class FileSystemRepositoryImpl @Inject constructor(
             fileMapper.toFile(cachedFile)
         }
     }
+
+    override suspend fun findBookDocument(book: Book): Result<DocumentIdentity> =
+        fileProvider.getFileFromBook(book).mapCatchingCancellable {
+            DocumentIdentity(authority = it.documentAuthority, documentId = it.documentId)
+        }
+
+    override suspend fun getStorageSources(): Result<List<BookSource>> =
+        fileProvider.getStorageSources()
 }

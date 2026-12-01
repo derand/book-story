@@ -10,7 +10,7 @@ package ua.acclorite.book_story.ui.library.components
 
 import androidx.compose.foundation.lazy.LazyListScope
 import ua.acclorite.book_story.R
-import ua.acclorite.book_story.presentation.library.model.LibrarySortOrder
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 import ua.acclorite.book_story.ui.common.components.common.SortOrderList
 
 fun LazyListScope.LibrarySortOption(

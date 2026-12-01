@@ -17,7 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import ua.acclorite.book_story.data.local.data_store.DataStore
-import ua.acclorite.book_story.ui.theme.model.PureDark
+import ua.acclorite.book_story.domain.model.settings.PureDark
 import java.io.IOException
 import java.util.Collections
 

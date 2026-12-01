@@ -8,9 +8,9 @@
 package ua.acclorite.book_story.presentation.settings
 
 import androidx.compose.runtime.Immutable
-import ua.acclorite.book_story.data.backup.BackupManifest
-import ua.acclorite.book_story.data.backup.BackupResult
-import ua.acclorite.book_story.data.backup.RestoreException
+import ua.acclorite.book_story.domain.model.backup.BackupManifest
+import ua.acclorite.book_story.domain.model.backup.BackupResult
+import ua.acclorite.book_story.domain.model.backup.RestoreException
 
 @Immutable
 data class BackupSettingsState(

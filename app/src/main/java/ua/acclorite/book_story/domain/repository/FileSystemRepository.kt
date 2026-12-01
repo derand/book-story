@@ -7,6 +7,8 @@
 package ua.acclorite.book_story.domain.repository
 
 import ua.acclorite.book_story.core.CoverImage
+import ua.acclorite.book_story.domain.model.file.BookSource
+import ua.acclorite.book_story.domain.model.file.DocumentIdentity
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 
@@ -31,4 +33,18 @@ interface FileSystemRepository {
     suspend fun getFileFromUri(
         uri: String
     ): Result<File>
+
+    /**
+     * Where [book]'s path leads through the granted folders now, or a failure
+     * when nothing reaches it. Asked of the book as given: pass it without its
+     * preview URI to ask whether a grant alone reaches it.
+     */
+    suspend fun findBookDocument(book: Book): Result<DocumentIdentity>
+
+    /**
+     * Every place the user granted, whether or not it answers — unlike
+     * [listBookFiles], where a source that says nothing is indistinguishable
+     * from an empty folder.
+     */
+    suspend fun getStorageSources(): Result<List<BookSource>>
 }

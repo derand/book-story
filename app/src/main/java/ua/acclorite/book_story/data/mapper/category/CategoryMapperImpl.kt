@@ -8,6 +8,7 @@ package ua.acclorite.book_story.data.mapper.category
 
 import ua.acclorite.book_story.data.local.dto.CategoryEntity
 import ua.acclorite.book_story.domain.model.library.Category
+import ua.acclorite.book_story.domain.model.settings.LibrarySortOrder
 import javax.inject.Inject
 
 class CategoryMapperImpl @Inject constructor() : CategoryMapper {
@@ -16,7 +17,7 @@ class CategoryMapperImpl @Inject constructor() : CategoryMapper {
             id = category.id,
             title = category.title,
             order = category.order,
-            sortOrder = category.sortOrder,
+            sortOrder = category.sortOrder.name,
             sortOrderDescending = category.sortOrderDescending
         )
     }
@@ -26,7 +27,8 @@ class CategoryMapperImpl @Inject constructor() : CategoryMapper {
             id = categoryEntity.id,
             title = categoryEntity.title,
             order = categoryEntity.order,
-            sortOrder = categoryEntity.sortOrder,
+            sortOrder = LibrarySortOrder.entries.find { it.name == categoryEntity.sortOrder }
+                ?: LibrarySortOrder.LAST_READ,
             sortOrderDescending = categoryEntity.sortOrderDescending
         )
     }

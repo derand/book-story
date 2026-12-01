@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import ua.acclorite.book_story.R
 import ua.acclorite.book_story.ui.common.components.settings.ChipsWithTitle
 import ua.acclorite.book_story.ui.common.helpers.LocalSettings
+import ua.acclorite.book_story.ui.common.helpers.value
 import ua.acclorite.book_story.ui.common.model.ListItem
 
 /** Cache size cap presets in MB; 0 disables the parse cache entirely. */
