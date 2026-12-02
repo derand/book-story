@@ -19,9 +19,6 @@ import ua.acclorite.book_story.core.helpers.mapCatchingCancellable
 import ua.acclorite.book_story.core.helpers.runCatchingCancellable
 import ua.acclorite.book_story.core.log.BOOK_TIMING
 import ua.acclorite.book_story.core.log.bookTimingNote
-import ua.acclorite.book_story.core.log.logE
-import ua.acclorite.book_story.core.log.logW
-import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.core.log.timed
 import ua.acclorite.book_story.data.cache.ParseCache
 import ua.acclorite.book_story.data.cache.ReaderImageFiles
@@ -34,7 +31,6 @@ import ua.acclorite.book_story.data.parser.cover.CoverParser
 import ua.acclorite.book_story.data.parser.text.TextParser
 import ua.acclorite.book_story.data.service.FileProvider
 import ua.acclorite.book_story.data.settings.SettingsManager
-import ua.acclorite.book_story.data.storage.OwnedBookFiles
 import ua.acclorite.book_story.domain.model.file.File
 import ua.acclorite.book_story.domain.model.library.Book
 import ua.acclorite.book_story.domain.model.library.findForFile
@@ -55,10 +51,10 @@ class BookRepositoryImpl @Inject constructor(
     private val fileMapper: FileMapper,
     private val coverParser: CoverParser,
     private val textParser: TextParser,
-    private val fileProvider: FileProvider,
+    private val files: BookFileResolver,
     private val parseCache: ParseCache,
     private val readerImageFiles: ReaderImageFiles,
-    private val ownedBookFiles: OwnedBookFiles,
+    private val ownedCopies: OwnedCopies,
     private val imagePass: ImagePass,
     private val settings: SettingsManager
 ) : BookRepository {
@@ -85,41 +81,6 @@ class BookRepositoryImpl @Inject constructor(
     @Volatile
     private var lastOpenedFile: OpenedBookFile? = null
 
-    /**
-     * The file this book names, and the identity it turned out to have.
-     *
-     * A row written before a document id was stored — every book already in a
-     * library — learns its identity the first time it is resolved, which is the
-     * first time anything can know it. Nothing is derived from the path: this is
-     * what the provider answered about the file actually found. From then on the
-     * book is reached by that id in one query, instead of by descending a tree a
-     * listing at a time.
-     *
-     * The limit is inherited, not introduced: where a path is ambiguous the
-     * fallback can find the wrong file, and now it remembers the wrong file. The
-     * same open would have shown the same wrong book before, and only a path
-     * could ever have been ambiguous.
-     */
-    private suspend fun fileOf(book: Book): CachedFile {
-        val file = fileProvider.getFileFromBook(book).getOrThrow()
-
-        val documentId = file.documentId
-        if (documentId != null &&
-            book.id > 0 &&
-            (book.documentId != documentId || book.documentAuthority != file.documentAuthority)
-        ) {
-            runCatchingCancellable {
-                database.bookDao.updateIdentity(
-                    id = book.id,
-                    documentAuthority = file.documentAuthority,
-                    documentId = documentId
-                )
-            }.onFailure { logE(TAG, "Could not remember the identity: ${it.messageForLog()}") }
-        }
-
-        return file
-    }
-
     override fun observeLibraryBooks(): Flow<List<Book>> =
         database.bookDao.observeLibraryBooks().map { rows ->
             rows.map { row -> bookMapper.toBook(row.book).copy(lastOpened = row.lastOpened) }
@@ -141,7 +102,7 @@ class BookRepositoryImpl @Inject constructor(
                     // Walks every persisted SAF tree looking for the book's path,
                     // a ContentResolver query per directory — hence timed on its own.
                     timed("  open: find file") {
-                        fileOf(book)
+                        files.fileOf(book)
                     }.also { rememberOpenedFile(bookId, it) }
                         .let { book to it }
                 }
@@ -283,7 +244,7 @@ class BookRepositoryImpl @Inject constructor(
             return Result.success(opened.file)
         }
         return getBook(bookId).mapCatchingCancellable {
-            timed("  images: find file") { fileOf(it) }
+            timed("  images: find file") { files.fileOf(it) }
         }.onSuccess { rememberOpenedFile(bookId, it) }
     }
 
@@ -310,148 +271,23 @@ class BookRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun storeBookFile(book: Book): Result<String> = runCatchingCancellable {
-        withContext(Dispatchers.IO) {
-            val source = fileOf(book)
-            val sourceKey = source.cacheKey
-            val size = source.size
-            val lastModified = source.lastModified
+    override suspend fun storeBookFile(book: Book): Result<String> =
+        runCatchingCancellable { ownedCopies.store(book) }
 
-            val stored = ownedBookFiles.store(source, book.id)
-                ?: throw IllegalStateException("Could not store ${source.name}.")
-
-            // The preview parsed this book a moment ago and cached the result
-            // under the path it had then. Moving the entry is what keeps the
-            // second open instant; without it the book is parsed again to
-            // produce exactly the same text.
-            parseCache.rekey(
-                fromKey = sourceKey,
-                toKey = stored.absolutePath,
-                size = size,
-                lastModified = lastModified
-            )
-
-            stored.absolutePath
-        }
-    }
-
-    override suspend fun deleteBookFile(bookId: Int): Result<Unit> = runCatchingCancellable {
-        withContext(Dispatchers.IO) {
-            ownedBookFiles.delete(bookId)
-        }
-    }
+    override suspend fun deleteBookFile(bookId: Int): Result<Unit> =
+        runCatchingCancellable { ownedCopies.delete(bookId) }
 
     override suspend fun keepOnlyBookFile(bookId: Int, path: String): Result<Unit> =
-        runCatchingCancellable {
-            withContext(Dispatchers.IO) {
-                ownedBookFiles.keepOnly(bookId, path)
-            }
-        }
+        runCatchingCancellable { ownedCopies.keepOnly(bookId, path) }
 
-    /**
-     * Takes the copy again from where it came from.
-     *
-     * A copy does not notice its original changing, and cannot: once stored,
-     * the book is found by a path in the app's own directory and nothing looks
-     * at the source again. So this is the only way an edited book reaches a
-     * reader who chose to keep a copy — asked for, never guessed at.
-     */
-    override suspend fun refreshBookFile(book: Book): Result<String> = runCatchingCancellable {
-        withContext(Dispatchers.IO) {
-            val source = originOf(book)
-            if (!source.canAccess()) {
-                throw IllegalStateException("${source.name} cannot be read.")
-            }
+    override suspend fun refreshBookFile(book: Book): Result<String> =
+        runCatchingCancellable { ownedCopies.refresh(book) }
 
-            // Read before the store: a new copy of the same name replaces the
-            // old file, and with it the size and date its cache entry is under.
-            val old = java.io.File(book.filePath)
-            val oldSize = old.length()
-            val oldLastModified = old.lastModified()
+    override suspend fun resolveBookOrigin(book: Book): Result<String> =
+        runCatchingCancellable { ownedCopies.origin(book) }
 
-            val stored = ownedBookFiles.store(source, book.id)
-                ?: throw IllegalStateException("Could not store ${source.name}.")
-
-            // The entry of the copy just replaced, dropped explicitly — and only
-            // now, so a failed store keeps it. The new copy carries the source's
-            // size and date, so it would miss anyway, but a book's worth of
-            // parsed text would sit in the cache until eviction got to it.
-            val sameKey = book.filePath == stored.absolutePath &&
-                    oldSize == source.size && oldLastModified == source.lastModified
-            if (!sameKey) parseCache.remove(book.filePath, oldSize, oldLastModified)
-
-            // Whatever the source was parsed into is the new copy's to use: the
-            // bytes are the same bytes.
-            parseCache.rekey(
-                fromKey = source.cacheKey,
-                toKey = stored.absolutePath,
-                size = source.size,
-                lastModified = source.lastModified
-            )
-
-            stored.absolutePath
-        }
-    }
-
-    /**
-     * The other direction of [storeBookFile], and it asks the same question in
-     * reverse: the original has to answer *before* anything else happens, or
-     * the book would be left with neither.
-     */
-    override suspend fun resolveBookOrigin(book: Book): Result<String> = runCatchingCancellable {
-        withContext(Dispatchers.IO) {
-            val source = originOf(book)
-            if (!source.canAccess()) {
-                throw IllegalStateException("${source.name} cannot be read.")
-            }
-
-            // The path recorded when the copy was made, not the one the file
-            // reports now: a cloud provider's `path` is invented, and asking
-            // for it again can answer with the root of the tree rather than
-            // the document — which would leave the book pointing at a
-            // directory.
-            book.originPath!!
-        }
-    }
-
-    override suspend fun releaseBookFile(book: Book): Result<Unit> = runCatchingCancellable {
-        withContext(Dispatchers.IO) {
-            // The copy carries the original's size and date, so the parse cache
-            // entry moves back exactly as it moved here, and reading in place
-            // again costs no re-parse. A cache that cannot follow is a re-parse,
-            // never a reason to keep the copy.
-            runCatching {
-                val copy = java.io.File(book.filePath)
-                parseCache.rekey(
-                    fromKey = book.filePath,
-                    toKey = originOf(book).cacheKey,
-                    size = copy.length(),
-                    lastModified = copy.lastModified()
-                )
-            }.onFailure {
-                logW(TAG, "Could not move the cache entry of [${book.id}]: ${it.messageForLog()}")
-            }
-
-            ownedBookFiles.delete(book.id)
-        }
-    }
-
-    /**
-     * The original [book]'s copy was made from, resolved through the identity
-     * it was copied from — which is what finds a book whose path is a cloud
-     * provider's invention.
-     */
-    private suspend fun originOf(book: Book): CachedFile {
-        val originPath = book.originPath
-            ?: throw IllegalStateException("${book.title} has no origin.")
-        return fileOf(
-            book.copy(
-                filePath = originPath,
-                documentAuthority = book.originAuthority,
-                documentId = book.originDocumentId
-            )
-        )
-    }
+    override suspend fun releaseBookFile(book: Book): Result<Unit> =
+        runCatchingCancellable { ownedCopies.release(book) }
 
     /** What the timing log says about a parsed book: how much text, how many images. */
     private fun ParsedText.describeForTiming(): String {
@@ -472,7 +308,7 @@ class BookRepositoryImpl @Inject constructor(
     override suspend fun getFileFromBook(bookId: Int): Result<File> {
         return withContext(Dispatchers.IO) {
             getBook(bookId)
-                .mapCatchingCancellable { fileOf(it) }
+                .mapCatchingCancellable { files.fileOf(it) }
                 .mapCatchingCancellable { fileMapper.toFile(it) }
         }
     }
@@ -590,7 +426,7 @@ class BookRepositoryImpl @Inject constructor(
     override suspend fun getDefaultCover(book: Book): Result<CoverImage?> = runCatchingCancellable {
         return withContext(Dispatchers.IO) {
             runCatchingCancellable {
-                val file = fileOf(book)
+                val file = files.fileOf(book)
                 try {
                     coverParser.parse(file)
                 } finally {
