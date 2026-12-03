@@ -25,7 +25,7 @@ import ua.acclorite.book_story.domain.model.reader.ReaderText
  * markup language stands between the book and the reader at all.
  */
 @RunWith(RobolectricTestRunner::class)
-class LiteralMarkdownCharsTest {
+class LiteralPunctuationTest {
 
     private val documentParser = DocumentParser()
 
@@ -69,9 +69,8 @@ class LiteralMarkdownCharsTest {
 
     @Test
     fun twoNumberedReferencesDoNotPairIntoEmphasis() {
-        // The shape a footnoted book uses twice in one paragraph: a closing
-        // "*" followed by a digit is not right-flanking, so CommonMark leaves
-        // both alone
+        // The shape a footnoted book uses twice in one paragraph: two "*" in
+        // one run must not pair up into emphasis
         val paragraph = paragraphs(
             "<p>Названа (*1) служба. (*1): розшифрування.</p>"
         ).single()
@@ -128,8 +127,7 @@ class LiteralMarkdownCharsTest {
 
     @Test
     fun paddedEmphasisTagKeepsItsSpaces() {
-        // "** жирний **" was never valid markdown, hence the normalize regexes;
-        // with no markup in between, the padding is simply part of the run
+        // Spaces inside a <strong> are part of the bold run's text and are kept
         val paragraph = paragraphs("<p>Це <strong> жирний </strong>текст.</p>").single()
 
         assertEquals("Це  жирний текст.", paragraph.line.text)
@@ -169,7 +167,7 @@ class LiteralMarkdownCharsTest {
 
     @Test
     fun sceneBreakIsStillKeptVisible() {
-        // The separator branch predates this fix; make sure it still holds
+        // A scene break is the book's own text, shown as typed
         assertEquals("* * *", text("<p>* * *</p>").single())
     }
 

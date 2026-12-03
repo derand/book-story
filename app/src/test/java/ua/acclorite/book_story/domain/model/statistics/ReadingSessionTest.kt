@@ -73,7 +73,7 @@ class ReadingSessionTest {
     }
 
     @Test
-    fun `a session shorter than the minimum only because of the cap is dropped`() {
+    fun `a session cut short by the cap is kept at the cap`() {
         // Opened, one settled position, then left open for hours: the cap pulls
         // the end back to a point that is still a real session.
         val lastActive = START + 1_000

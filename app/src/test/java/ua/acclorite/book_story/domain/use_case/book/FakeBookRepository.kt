@@ -18,10 +18,13 @@ import ua.acclorite.book_story.domain.model.reader.ParsedText
 import ua.acclorite.book_story.domain.repository.BookRepository
 
 /**
- * A book repository that records what was written to it. Only the handful of
- * calls the preview use cases make are answered; anything else fails loudly
- * rather than returning a plausible empty value, so a test that starts reaching
- * further says so instead of quietly passing.
+ * A book repository that records what was written to it, for the book use-case
+ * tests (previews, own copies, delete) and the Book info and Browse model
+ * tests. The calls those tests make are answered and logged in order
+ * ([copyCalls], [deleteCalls], [titleWrites]); a few lookups answer a fixed,
+ * documented value ([getFileFromBook], [getDefaultCover]). Every other call
+ * throws rather than returning a plausible empty value, so a test that starts
+ * reaching further says so instead of quietly passing.
  */
 class FakeBookRepository(
     private val books: List<Book> = emptyList(),

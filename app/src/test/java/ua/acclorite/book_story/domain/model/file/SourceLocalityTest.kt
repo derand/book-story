@@ -48,14 +48,10 @@ class SourceLocalityTest {
     }
 
     @Test
-    fun `the override widens the offer to every source`() {
-        // Pinned so the switch cannot be flipped by accident: the constant is
-        // the documented way to widen the offer, and this is what flipping it
-        // has to mean.
-        if (SourceLocality.OFFER_FOR_EVERY_SOURCE) {
-            assertTrue(SourceLocality.offersLocalCopy(externalStorage))
-        } else {
-            assertFalse(SourceLocality.offersLocalCopy(externalStorage))
-        }
+    fun `a shipped build does not widen the offer to every source`() {
+        // Pinned so the switch cannot be flipped by accident. Turning it on is
+        // a product decision (offer the copy for device storage too); a local
+        // flip for device QA fails here on purpose.
+        assertFalse(SourceLocality.OFFER_FOR_EVERY_SOURCE)
     }
 }

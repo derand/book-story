@@ -26,7 +26,9 @@ import org.junit.Test
 /**
  * Round-trips every span/link shape the parser emits through
  * [AnnotatedStringCodec] and asserts the result equals the original. The styles
- * below mirror [ua.acclorite.book_story.data.parser.document.MarkdownParser].
+ * below are the ones the parser produces (the DOM walk for FB2/HTML/EPUB, the
+ * markdown parser for `.md`); the monospace family is
+ * [ua.acclorite.book_story.core.ui.MonospaceFontFamily] from `BundledFonts.kt`.
  */
 class AnnotatedStringCodecTest {
 
