@@ -55,6 +55,8 @@ const val DATABASE_VERSION = 25
         AutoMigration(12, 13),
         AutoMigration(13, 14),
         AutoMigration(14, 15),
+        // Never runs: MANUAL_MIGRATION_15_16 takes precedence. It stays because
+        // Room checks the declared chain against the exported schemas.
         AutoMigration(15, 16, spec = DatabaseHelper.AUTO_MIGRATION_15_16::class),
         AutoMigration(16, 17), // ColorPresetEntity.type (default CUSTOM)
         AutoMigration(17, 18), // reading statistics: sessions, read books, coverage

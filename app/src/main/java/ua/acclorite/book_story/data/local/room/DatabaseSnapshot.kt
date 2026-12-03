@@ -88,7 +88,7 @@ class DatabaseSnapshot @Inject constructor(
             }
 
     /** Folds the write-ahead log into the main file and empties it. */
-    fun checkpoint() {
+    private fun checkpoint() {
         database.openHelper.writableDatabase
             .query("PRAGMA wal_checkpoint(TRUNCATE)").use { cursor ->
                 // The result says whether it blocked; reading it is what runs it.

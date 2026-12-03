@@ -423,8 +423,8 @@ class BookRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getDefaultCover(book: Book): Result<CoverImage?> = runCatchingCancellable {
-        return withContext(Dispatchers.IO) {
+    override suspend fun getDefaultCover(book: Book): Result<CoverImage?> =
+        withContext(Dispatchers.IO) {
             runCatchingCancellable {
                 val file = files.fileOf(book)
                 try {
@@ -434,5 +434,4 @@ class BookRepositoryImpl @Inject constructor(
                 }
             }
         }
-    }
 }
