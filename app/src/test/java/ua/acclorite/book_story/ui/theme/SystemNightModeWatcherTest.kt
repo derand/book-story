@@ -24,8 +24,9 @@ import org.junit.Test
  * re-read from its source when the activity starts, whether or not anyone
  * announced a change.
  *
- * If someone ever "simplifies" [systemInDarkTheme] back to `isSystemInDarkTheme`,
- * or drops the lifecycle observer as redundant, this test is what fails.
+ * These tests drive [SystemNightModeWatcher] directly. They fail if the watcher
+ * stops re-reading on start; they do not check that [systemInDarkTheme] still
+ * uses it.
  */
 class SystemNightModeWatcherTest {
 
