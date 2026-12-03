@@ -8,6 +8,7 @@
 package ua.acclorite.book_story.data.cache
 
 import android.app.Application
+import ua.acclorite.book_story.core.helpers.sha256Hex
 import ua.acclorite.book_story.core.log.logE
 import ua.acclorite.book_story.core.log.messageForLog
 import ua.acclorite.book_story.domain.model.reader.ParsedText
@@ -19,7 +20,6 @@ import java.io.DataOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.security.MessageDigest
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -268,11 +268,6 @@ class ParseCache @Inject constructor(application: Application) : ParseCacheStora
 
     private fun blobFile(entry: File, src: String): File =
         File(File(entry, IMG_DIR), sha256Hex(src))
-
-    private fun sha256Hex(value: String): String =
-        MessageDigest.getInstance("SHA-256")
-            .digest(value.toByteArray(Charsets.UTF_8))
-            .joinToString("") { byte -> "%02x".format(byte) }
 
     companion object {
         private const val DIR_NAME = "parsed_books"

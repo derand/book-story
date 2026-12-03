@@ -9,7 +9,6 @@ package ua.acclorite.book_story.data.model.file
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
-import androidx.compose.runtime.Immutable
 import com.anggrayudi.storage.file.DocumentFileCompat
 import com.anggrayudi.storage.file.getAbsolutePath
 import ua.acclorite.book_story.core.log.logE
@@ -25,12 +24,13 @@ import kotlin.coroutines.cancellation.CancellationException
 private const val TAG = "CachedFile"
 
 /**
- * Cached File.
- * Faster than [androidx.documentfile.provider.DocumentFile].
- * Saves all it's variables after initialized.
+ * A file or directory behind a document URI, or a file the app owns.
+ *
+ * Faster than [androidx.documentfile.provider.DocumentFile]: what a listing
+ * already said ([CachedFileBuilder]) is not asked again, and the rest is asked
+ * once, on first use, and kept for this instance — so an instance describes the
+ * file as it was then, not as it is now.
  */
-@Suppress("unused", "MemberVisibilityCanBePrivate")
-@Immutable
 class CachedFile(
     private val context: Context,
     val uri: Uri,
@@ -46,7 +46,6 @@ class CachedFile(
      */
     private val localFile: File? = null
 ) {
-    @Immutable
     private data class QueryParams(
         val name: String,
         /**
@@ -149,11 +148,8 @@ class CachedFile(
         localFile?.let { return it.exists() && it.canRead() }
 
         return try {
-            context.contentResolver.query(uri, null, null, null, null)?.let {
-                it.close()
-                return true
-            }
-            throw Exception("Could not access URI: $uri")
+            context.contentResolver.query(uri, null, null, null, null)
+                ?.use { true } ?: false
         } catch (e: Exception) {
             false
         }
@@ -253,7 +249,13 @@ class CachedFile(
                 // caller, not end this one directory's listing as a failure.
                 throw e
             } catch (e: Exception) {
-                logE(TAG, e.messageForLog())
+                // What was read so far is still returned, so the caller sees a
+                // partial listing; the log says how partial.
+                logE(
+                    TAG,
+                    "Listing stopped after ${cachedFiles.size} of ${cursor.count}: " +
+                        e.messageForLog()
+                )
             }
         }
 

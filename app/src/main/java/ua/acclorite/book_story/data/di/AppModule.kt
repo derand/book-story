@@ -40,8 +40,7 @@ object AppModule {
                     ThematicBreak::class.java,
                     BlockQuote::class.java,
                     FencedCodeBlock::class.java,
-                    IndentedCodeBlock::class.java,
-                    ThematicBreak::class.java
+                    IndentedCodeBlock::class.java
                 )
             )
             .build()
